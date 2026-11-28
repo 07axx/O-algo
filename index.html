@@ -101,6 +101,42 @@ canvas{width:100%;aspect-ratio:9/16;display:block;border-radius:32px;background:
 .trk .pl .lucide{width:16px;height:16px;fill:currentColor}
 .badge{font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;background:var(--accent);color:var(--onacc);padding:2px 7px;border-radius:99px;margin-left:8px;vertical-align:2px}
 #main,#game{display:none}
+.drop{position:relative}
+.rm{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);display:grid;place-items:center;cursor:pointer;padding:0;transition:.12s;z-index:2}
+.rm:hover{background:#ff5a5a;color:#fff;border-color:#ff5a5a}
+.rm svg{width:15px;height:15px}
+.drop.has{padding-right:48px}
+.tools{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.tbtn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--panel);color:var(--text);font:700 13px var(--sans);padding:9px 14px;border-radius:11px;cursor:pointer;transition:.12s}
+.tbtn:hover{border-color:var(--text)}
+.tbtn svg{width:16px;height:16px}
+.tchip{font:700 12px var(--mono);color:var(--muted);background:var(--panel2);padding:5px 10px;border-radius:99px}
+.res{position:relative}
+.res .rmr{width:34px;height:34px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
+.res .rmr:hover{background:#ff5a5a;color:#fff;border-color:#ff5a5a}
+.res .rmr svg{width:15px;height:15px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:50;padding:16px}
+.mbox{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;width:min(760px,100%);max-height:96vh;overflow:auto}
+.mbox .hd{margin-bottom:12px}
+.xbtn{margin-left:auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--text);display:grid;place-items:center;cursor:pointer;padding:0}
+.xbtn svg{width:16px;height:16px}
+#cwrap{display:flex;justify-content:center}
+#cstage{position:relative;overflow:hidden;border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none;background:#000;cursor:crosshair}
+#ccv{width:100%;height:auto;aspect-ratio:auto;border-radius:0;display:block}
+#cbox{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.58);cursor:move;background-image:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)),linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)),linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,.35)),linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,.35));background-size:100% 1px,100% 1px,1px 100%,1px 100%;background-position:0 33.33%,0 66.66%,33.33% 0,66.66% 0;background-repeat:no-repeat}
+#cbox .h{position:absolute;width:22px;height:22px;background:var(--accent);border:2px solid #12140a;border-radius:6px}
+#cbox .h[data-h=nw]{left:-11px;top:-11px;cursor:nwse-resize}
+#cbox .h[data-h=ne]{right:-11px;top:-11px;cursor:nesw-resize}
+#cbox .h[data-h=sw]{left:-11px;bottom:-11px;cursor:nesw-resize}
+#cbox .h[data-h=se]{right:-11px;bottom:-11px;cursor:nwse-resize}
+#casp button{font-size:12px;padding:9px 6px}
+.mrow{display:flex;gap:10px;margin-top:14px}
+.mrow .tbtn{flex:1;justify-content:center;padding:14px}
+.mrow .go{margin-top:0;flex:2;padding:14px}
+.adv{margin-top:14px;border:1px solid var(--line);border-radius:13px;padding:11px 14px;background:var(--bg)}
+.adv summary{cursor:pointer;font-weight:700;font-size:13.5px}
+.adv input{width:100%;margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font:500 14px var(--mono)}
+#nstyle button{padding:12px 6px}
 </style>
 </head>
 <body>
@@ -118,14 +154,36 @@ canvas{width:100%;aspect-ratio:9/16;display:block;border-radius:32px;background:
     <div class="hd"><span class="bx"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="film" class="lucide lucide-film"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M7 3v18"></path><path d="M3 7.5h4"></path><path d="M3 12h18"></path><path d="M3 16.5h4"></path><path d="M17 3v18"></path><path d="M17 7.5h4"></path><path d="M17 16.5h4"></path></svg></span><h2>Source video</h2></div>
     <label class="drop" id="dropMain"><input type="file" id="mainFile" accept="video/*,.mov,.mp4">
       <div class="ico" id="icoMain"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="upload" class="lucide lucide-upload"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg><img id="thMain" alt="" hidden=""></div>
-      <div><b>Drop a movie or video</b><span id="mainName">mp4 or mov. Click to browse.</span></div></label>
+      <div><b>Drop a movie or video</b><span id="mainName">mp4 or mov. Click to browse.</span></div>
+      <button type="button" class="rm" id="rmMain" title="Remove this video" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></label>
+    <div id="mainTools" hidden>
+      <div class="tools"><button type="button" class="tbtn" id="cropMainB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>Crop frame</button><span class="tchip" id="cropMainS">Full frame</span></div>
+      <div class="lbl">Start at<output id="tinV">0:00</output></div>
+      <input type="range" id="tin" min="0" max="1" step="0.1" value="0" data-t="1">
+      <div class="lbl">End at<output id="toutV">0:00</output></div>
+      <input type="range" id="tout" min="0" max="1" step="0.1" value="1" data-t="1">
+      <p class="note">Only the part between start and end is used.</p>
+    </div>
   </div>
 
   <div class="card">
     <div class="hd"><span class="bx"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="gamepad-2" class="lucide lucide-gamepad-2"><line x1="6" x2="10" y1="11" y2="11"></line><line x1="8" x2="8" y1="9" y2="13"></line><line x1="15" x2="15.01" y1="12" y2="12"></line><line x1="18" x2="18.01" y1="10" y2="10"></line><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path></svg></span><h2>Gameplay strip</h2><em>Optional</em></div>
+    <div class="seg grp" id="gsrc" data-v="upload" style="margin-bottom:14px"><button type="button" class="on" data-v="upload"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>Upload clip</button><button type="button" data-v="builtin"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="14" r="2" fill="currentColor"/></svg>Built-in game</button></div>
+    <div id="gUp">
     <label class="drop" id="dropGame"><input type="file" id="gameFile" accept="video/*">
       <div class="ico" id="icoGame"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="upload" class="lucide lucide-upload"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg><img id="thGame" alt="" hidden=""></div>
-      <div><b>Add a mobile game clip</b><span id="gameName">Loops silently under your video.</span></div></label>
+      <div><b>Add a mobile game clip</b><span id="gameName">Loops silently under your video.</span></div>
+      <button type="button" class="rm" id="rmGame" title="Remove this clip" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></label>
+    <div class="tools" id="gameTools" hidden><button type="button" class="tbtn" id="cropGameB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>Crop clip</button><span class="tchip" id="cropGameS">Full frame</span></div>
+    </div>
+    <div id="gBuilt" hidden>
+      <div class="seg grp" id="gmode" data-v="classic"><button type="button" class="on" data-v="classic">Classic rings</button><button type="button" data-v="shrink">Shrinking hole</button></div>
+      <p class="note" id="gmodeNote">A ball bounces inside spinning rings. When it slips out through a ring's hole, that ring shatters. When every ring is gone, a new round starts.</p>
+      <div class="lbl">Rings<output id="gringsV">10</output></div>
+      <input type="range" id="grings" min="3" max="18" value="10">
+      <div class="lbl">Spin speed<output id="gspinV">100%</output></div>
+      <input type="range" id="gspin" min="30" max="250" value="100" data-u="%">
+    </div>
     <div class="lbl">Strip height<output id="gamePctV">40%</output></div>
     <input type="range" id="gamePct" min="20" max="60" value="40" data-u="%" style="--p: 50%;">
     <div class="lbl">Main video framing</div>
@@ -134,21 +192,23 @@ canvas{width:100%;aspect-ratio:9/16;display:block;border-radius:32px;background:
 
   <div class="card">
     <div class="hd"><span class="bx"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="scissors" class="lucide lucide-scissors"><circle cx="6" cy="6" r="3"></circle><path d="M8.12 8.12 12 12"></path><path d="M20 4 8.12 15.88"></path><circle cx="6" cy="18" r="3"></circle><path d="M14.8 14.8 20 20"></path></svg></span><h2>Clips and length</h2></div>
-    <div class="seg grp" id="mode" data-v="auto"><button type="button" class="on" data-v="auto"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="audio-lines" class="lucide lucide-audio-lines"><path d="M2 10v3"></path><path d="M6 6v11"></path><path d="M10 3v18"></path><path d="M14 8v7"></path><path d="M18 5v13"></path><path d="M22 10v3"></path></svg>Best parts</button><button type="button" data-v="even"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="split" class="lucide lucide-split"><path d="M16 3h5v5"></path><path d="M8 3H3v5"></path><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"></path><path d="m15 9 6-6"></path></svg>Split evenly</button></div>
+    <div class="seg grp" id="mode" data-v="auto"><button type="button" class="on" data-v="auto"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="audio-lines" class="lucide lucide-audio-lines"><path d="M2 10v3"></path><path d="M6 6v11"></path><path d="M10 3v18"></path><path d="M14 8v7"></path><path d="M18 5v13"></path><path d="M22 10v3"></path></svg>Best parts</button><button type="button" data-v="even"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="split" class="lucide lucide-split"><path d="M16 3h5v5"></path><path d="M8 3H3v5"></path><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"></path><path d="m15 9 6-6"></path></svg>Split evenly</button><button type="button" data-v="off"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide"><rect width="18" height="12" x="3" y="6" rx="2"/></svg>Whole video</button></div>
     <p class="note" id="modeNote">Scans the sound and picks the loudest, most intense moments.</p>
+    <div id="cutOpts">
     <div class="lbl">Length of each clip<output id="lenV">Auto · 0:45</output></div>
     <div class="seg grp" id="lenmode" data-v="auto"><button type="button" class="on" data-v="auto">Auto</button><button type="button" data-v="custom">Custom</button></div>
     <input type="range" id="len" class="mini" min="5" max="120" value="30" data-u="s" hidden="" style="--p: 21.73913043478261%;">
     <div class="lbl">Number of clips<output id="countV">Auto · 3</output></div>
     <div class="seg grp" id="cntmode" data-v="auto"><button type="button" class="on" data-v="auto">Auto</button><button type="button" data-v="custom">Custom</button></div>
     <input type="range" id="count" class="mini" min="1" max="10" value="3" hidden="" style="--p: 22.22222222222222%;">
+    </div>
   </div>
 
   <div class="card">
     <div class="hd"><span class="bx"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="captions" class="lucide lucide-captions"><rect width="18" height="14" x="3" y="5" rx="2" ry="2"></rect><path d="M7 15h4M15 15h2M7 11h2M13 11h4"></path></svg></span><h2>Captions</h2></div>
     <div class="seg grp" id="capmode" data-v="auto"><button type="button" class="on" data-v="auto"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="speech" class="lucide lucide-speech"><path d="M8.8 20v-4.1l1.9.2a2.3 2.3 0 0 0 2.164-2.1V8.3A5.37 5.37 0 0 0 2 8.25c0 2.8.656 3.054 1 4.55a5.77 5.77 0 0 1 .029 2.758L2 20"></path><path d="M19.8 17.8a7.5 7.5 0 0 0 .003-10.603"></path><path d="M17 15a3.5 3.5 0 0 0-.025-4.975"></path></svg>Auto</button><button type="button" data-v="manual"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="pencil" class="lucide lucide-pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>Manual</button><button type="button" data-v="off"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="ban" class="lucide lucide-ban"><circle cx="12" cy="12" r="10"></circle><path d="m4.9 4.9 14.2 14.2"></path></svg>Off</button></div>
-    <p class="note" id="capNote">Listens to the video’s speech and captions it live as it plays. Chrome’s speech service does the listening and may send the audio to Google.</p>
-    <div id="autoOpts"><div class="lbl">Spoken language</div><select id="lang"><option value="en-US">English</option><option value="es-ES">Spanish</option><option value="fr-FR">French</option><option value="de-DE">German</option><option value="it-IT">Italian</option><option value="pt-BR">Portuguese</option><option value="tr-TR">Turkish</option><option value="hr-HR">Croatian</option></select></div>
+    <p class="note" id="capNote"></p>
+    <div id="autoOpts"><div class="lbl">Spoken language (also used for the narration)</div><select id="lang"><option value="en-US">English</option><option value="es-ES">Spanish</option><option value="fr-FR">French</option><option value="de-DE">German</option><option value="it-IT">Italian</option><option value="pt-BR">Portuguese</option><option value="tr-TR">Turkish</option><option value="hr-HR">Croatian</option></select></div>
     <div id="manOpts" hidden=""><div class="lbl">Your text</div><textarea id="caps" placeholder="Paste your script or an .srt file here. Plain text is spread evenly across each clip."></textarea></div>
     <div class="lbl">Text size<output id="csizeV">56</output></div>
     <input type="range" id="csize" min="30" max="100" value="56" style="--p: 37.142857142857146%;">
@@ -184,8 +244,41 @@ canvas{width:100%;aspect-ratio:9/16;display:block;border-radius:32px;background:
   <div class="card">
     <div class="hd"><span class="bx"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mic" class="lucide lucide-mic"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" x2="12" y1="19" y2="22"></line></svg></span><h2>Narrator and sound</h2></div>
     <label class="row"><span class="bx"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="volume-x" class="lucide lucide-volume-x"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><line x1="22" x2="16" y1="9" y2="15"></line><line x1="16" x2="22" y1="9" y2="15"></line></svg></span><div><b>Mute original video</b><small>Only the narrator and captions</small></div><input type="checkbox" id="mute"><i></i></label>
-    <label class="row"><span class="bx"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mic-vocal" class="lucide lucide-mic-vocal"><path d="m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12"></path><path d="M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2-2.072-.356-2.775-3.369-1.5-4.5"></path><circle cx="16" cy="7" r="5"></circle></svg></span><div><b>Narrator</b><small>A free built-in voice reads your manual caption text</small></div><input type="checkbox" id="narr"><i></i></label>
+    <label class="row"><span class="bx"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mic-vocal" class="lucide lucide-mic-vocal"><path d="m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12"></path><path d="M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2-2.072-.356-2.775-3.369-1.5-4.5"></path><circle cx="16" cy="7" r="5"></circle></svg></span><div><b>Narrator</b><small>Listens to the video and narrates what’s happening</small></div><input type="checkbox" id="narr"><i></i></label>
     <div id="narrOpts" hidden="">
+      <div class="lbl">What the narrator says</div>
+      <div class="seg grp" id="nsrc" data-v="auto"><button type="button" class="on" data-v="auto">Auto · listens to video</button><button type="button" data-v="text">My own text</button></div>
+      <p class="note" id="nsrcNote">Transcribes what’s said and heard in each clip, then writes recap-style narration about what’s happening.</p>
+      <div id="nAuto">
+        <div class="lbl">Style</div>
+        <div class="tiles grp" id="nstyle" data-v="recap">
+          <button type="button" class="on" data-v="recap">Movie recap</button>
+          <button type="button" data-v="story">Storyteller</button>
+          <button type="button" data-v="hype">Hyped</button>
+          <button type="button" data-v="horror">Horror</button>
+          <button type="button" data-v="funny">Funny</button>
+          <button type="button" data-v="doc">Documentary</button>
+        </div>
+        <div class="lbl">Writer<output id="nwriterV">Checking…</output></div>
+        <p class="note" id="nwriterNote" style="margin-top:0"></p>
+        <details class="adv"><summary>Smarter narration with a Claude API key (optional)</summary>
+          <input type="password" id="ckey" placeholder="sk-ant-…" autocomplete="off">
+          <p class="note">With a key, Claude also looks at a few frames from each clip, so it can describe what it sees as well as what it hears. Your key stays in this browser and goes only to Anthropic. API use is billed to your account (usually well under a cent per clip).</p>
+        </details>
+      </div>
+      <p class="note" id="nTextNote" hidden>The narrator reads your text from the Captions card. Plain text is read from the start of each clip. With an .srt file, each line is read at its time.</p>
+      <div class="lbl">Voice engine</div>
+      <div class="seg grp" id="veng" data-v="ai"><button type="button" class="on" data-v="ai">AI voice</button><button type="button" data-v="browser">Browser voice</button></div>
+      <p class="note" id="vengNote"></p>
+      <div id="vAI"><div class="lbl">Voice</div><select id="kvoice">
+        <option value="am_michael">Michael · US male, warm</option><option value="am_fenrir">Fenrir · US male, deep</option><option value="am_onyx">Onyx · US male, low</option><option value="am_puck">Puck · US male, upbeat</option>
+        <option value="bm_george">George · UK male</option><option value="bm_fable">Fable · UK male</option>
+        <option value="af_heart">Heart · US female</option><option value="af_bella">Bella · US female</option><option value="af_nicole">Nicole · US female, soft</option><option value="bf_emma">Emma · UK female</option>
+      </select>
+      <div class="lbl">Voice quality</div>
+      <div class="seg grp" id="vq" data-v="high"><button type="button" class="on" data-v="high">High · ~330 MB once</button><button type="button" data-v="std">Standard · ~90 MB</button></div>
+      </div>
+      <div id="vBr">
       <div class="lbl">Voice</div><select id="voice"><option value="0">Microsoft George - English (United Kingdom) (en-GB)</option><option value="1">Microsoft Hazel - English (United Kingdom) (en-GB)</option><option value="2">Microsoft Susan - English (United Kingdom) (en-GB)</option></select>
       <div class="lbl">Tone</div>
       <div class="tiles grp" id="tone" data-v="normal">
@@ -197,12 +290,14 @@ canvas{width:100%;aspect-ratio:9/16;display:block;border-radius:32px;background:
         <button type="button" data-v="robot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bot" class="lucide lucide-bot"><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg>Robot</button>
         <button type="button" data-v="random"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shuffle" class="lucide lucide-shuffle"><path d="m18 14 4 4-4 4"></path><path d="m18 2 4 4-4 4"></path><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"></path><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"></path><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"></path></svg>Random</button>
       </div>
+      </div>
+      <div class="tools"><button type="button" class="tbtn" id="testV"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>Test voice</button><span class="tchip" id="testS">Hear the selected voice</span></div>
       <div class="lbl">Speed<output id="rateV">1x</output></div>
       <input type="range" id="rate" min="0.6" max="1.6" step="0.1" value="1" data-u="x" style="--p: 40%;">
       <div id="duckRow"><div class="lbl">Movie volume while talking<output id="duckV">25%</output></div>
       <input type="range" id="duck" min="0" max="100" value="25" data-u="%" style="--p: 25%;"></div>
-      <label class="row" style="margin-top:14px"><span class="bx"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="circle-dot" class="lucide lucide-circle-dot"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="1"></circle></svg></span><div><b>Record narrator into the file</b><small>Chrome on desktop, experimental</small></div><input type="checkbox" id="tabcap"><i></i></label>
-      <p class="note">Browsers can’t record their own voices, so this asks you to share this tab’s audio. Pick “This tab” and tick “Share tab audio”. Without it you’ll hear the narrator while rendering, but it won’t be saved.</p>
+      <div id="vBr2"><label class="row" style="margin-top:14px"><span class="bx"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="circle-dot" class="lucide lucide-circle-dot"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="1"></circle></svg></span><div><b>Record narrator into the file</b><small>Chrome on desktop, experimental</small></div><input type="checkbox" id="tabcap"><i></i></label>
+      <p class="note">Browsers can’t record their own voices, so this asks you to share this tab’s audio. Pick “This tab” and tick “Share tab audio”. Without it you’ll hear the narrator while rendering, but it won’t be saved.</p></div>
     </div>
   </div>
 </main>
@@ -221,6 +316,18 @@ canvas{width:100%;aspect-ratio:9/16;display:block;border-radius:32px;background:
   </div>
   <div id="out"></div>
 </aside>
+</div>
+<div class="modal" id="cropM" hidden>
+  <div class="mbox">
+    <div class="hd"><span class="bx"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span><h2 id="cropT">Crop video</h2><button type="button" class="xbtn" id="cropX" title="Cancel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div id="cwrap"><div id="cstage"><canvas id="ccv" width="640" height="360"></canvas><div id="cbox"><span class="h" data-h="nw"></span><span class="h" data-h="ne"></span><span class="h" data-h="sw"></span><span class="h" data-h="se"></span></div></div></div>
+    <div class="lbl">Scrub to find a frame<output id="cropInfo">—</output></div>
+    <input type="range" id="cscrub" min="0" max="1000" value="0">
+    <div class="lbl">Shape</div>
+    <div class="seg" id="casp"><button type="button" class="on" data-v="free">Free</button><button type="button" data-v="fit">Fill space</button><button type="button" data-v="1">1:1</button><button type="button" data-v="1.7778">16:9</button><button type="button" data-v="0.5625">9:16</button></div>
+    <p class="note">Drag the box to move it, drag the corners to resize, or drag on the picture to draw a new box. "Fill space" matches the exact shape of the area it goes into.</p>
+    <div class="mrow"><button type="button" class="tbtn" id="cropReset">Reset</button><button type="button" class="go" id="cropDone">Done</button></div>
+  </div>
 </div>
 <video id="main" playsinline="" preload="auto"></video>
 <audio id="mus" preload="auto" src="blob:null/ad62e22e-1612-413f-9171-18db02364c7a"></audio>
@@ -243,15 +350,32 @@ document.querySelectorAll('.grp').forEach(g=>{
   g.dataset.v=g.querySelector('.on').dataset.v;
   g.onclick=e=>{const b=e.target.closest('button');if(!b)return;
     g.querySelectorAll('button').forEach(c=>c.classList.toggle('on',c===b));g.dataset.v=b.dataset.v;
-    if(g.id==='mode')$('modeNote').textContent=b.dataset.v==='auto'?'Scans the sound and picks the loudest, most intense moments.':'Cuts the video into equal parts from the start.';
+    if(g.id==='mode')$('modeNote').textContent={auto:'Scans the sound and picks the loudest, most intense moments.',even:'Cuts the video into equal parts from the start.',off:'No cutting. Makes one clip from your start to end point.'}[b.dataset.v];
+    if(g.id==='gmode')$('gmodeNote').textContent=b.dataset.v==='classic'?'A ball bounces inside spinning rings. When it slips out through a ring\'s hole, that ring shatters. When every ring is gone, a new round starts.':'The hole keeps shrinking until it\'s barely bigger than the ball. When the ball squeezes out, the ring shatters and the next ring\'s hole grows back open, then starts shrinking again.';
+    if(g.id==='gmode'||g.id==='gsrc')bgNew();
+    if(g.id==='vq')ttsP=null;
+    if(g.id==='nsrc'&&b.dataset.v==='text'&&$('capmode').dataset.v!=='manual')$('capmode').querySelector('[data-v="manual"]').click();
     refresh();drawFrame(null,0)};
 });
+const pct=r=>((r.value-r.min)/(r.max-r.min||1)*100)+'%';
 document.querySelectorAll('input[type=range]').forEach(r=>{
-  const o=$(r.id+'V'),u=()=>{o.textContent=r.value+(r.dataset.u||'');r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')};
-  r.addEventListener('input',()=>{u();refresh();drawFrame(null,0)});u();
+  const o=$(r.id+'V'),u=()=>{if(o)o.textContent=r.dataset.t?fmt(+r.value):r.value+(r.dataset.u||'');r.style.setProperty('--p',pct(r))};
+  r.addEventListener('input',()=>{
+    if(r.dataset.t)trimInput(r);
+    if(r.id==='grings'||r.id==='gspin')bgNew();
+    u();refresh();drawFrame(null,0)});u();
 });
+function trimInput(r){
+  const a=$('tin'),b=$('tout'),D=main.duration||0,gap=Math.min(1,D/2);
+  if(r===a&&+a.value>+b.value-gap)a.value=Math.max(0,+b.value-gap);
+  if(r===b&&+b.value<+a.value+gap)b.value=Math.min(D,+a.value+gap);
+  [a,b].forEach(x=>{$(x.id+'V').textContent=fmt(+x.value);x.style.setProperty('--p',pct(x))});
+  if(!busy&&D){main.currentTime=+r.value;main.addEventListener('seeked',()=>drawFrame(null,0),{once:true})}
+}
+const trimA=()=>main.duration?+$('tin').value:0;
+const trimB=()=>main.duration?Math.min(main.duration,+$('tout').value):0;
 ['mute','narr','mus_on'].forEach(id=>$(id).addEventListener('change',()=>{
-  if(id==='narr'&&$('narr').checked&&$('capmode').dataset.v!=='manual')$('capmode').querySelector('[data-v="manual"]').click();
+  if(id==='narr'&&$('narr').checked&&$('nsrc').dataset.v==='text'&&$('capmode').dataset.v!=='manual')$('capmode').querySelector('[data-v="manual"]').click();
   refresh();drawFrame(null,0)}));
 $('caps').addEventListener('input',()=>drawFrame(null,0));
 
@@ -280,26 +404,41 @@ $('mainFile').onchange=async e=>{
   main.currentTime=0.1;await Promise.race([once(main,'seeked'),new Promise(r=>setTimeout(r,800))]);
   $('mainName').textContent=f.name+'  ·  '+fmt(main.duration);$('dropMain').classList.add('has');
   thumb(main,'thMain','icoMain');
+  const D=main.duration;['tin','tout'].forEach(id=>{$(id).max=D});$('tin').value=0;$('tout').value=D;
+  $('tinV').textContent=fmt(0);$('toutV').textContent=fmt(D);$('tin').style.setProperty('--p','0%');$('tout').style.setProperty('--p','100%');
+  crops.main={...FULL};cropChip('main');$('mainTools').hidden=false;$('rmMain').hidden=false;
   $('go').disabled=false;status('Ready.');refresh();drawFrame(null,0);
 };
 $('gameFile').onchange=async e=>{
-  const f=e.target.files[0];hasGame=!!f;if(!f)return;
-  game.src=URL.createObjectURL(f);await once(game,'loadedmetadata');game.currentTime=0.1;
+  const f=e.target.files[0];if(!f)return;
+  game.src=URL.createObjectURL(f);await once(game,'loadedmetadata');hasGame=true;game.currentTime=0.1;
   await new Promise(r=>setTimeout(r,350));
   $('gameName').textContent=f.name+'  ·  '+fmt(game.duration);$('dropGame').classList.add('has');
-  thumb(game,'thGame','icoGame');drawFrame(null,0);
+  thumb(game,'thGame','icoGame');crops.game={...FULL};cropChip('game');$('gameTools').hidden=false;$('rmGame').hidden=false;drawFrame(null,0);
 };
+function clearDrop(k){
+  const v=k==='main'?main:game,cap=k==='main'?'Main':'Game';
+  try{if(v.src&&v.src.startsWith('blob:'))URL.revokeObjectURL(v.src)}catch(_){}
+  v.pause();v.removeAttribute('src');v.load();
+  $(k+'File').value='';$('th'+cap).hidden=true;$('th'+cap).removeAttribute('src');$('ico'+cap).classList.remove('th');
+  $('drop'+cap).classList.remove('has');$('rm'+cap).hidden=true;crops[k]={...FULL};
+  if(k==='main'){mainFile=null;$('mainName').textContent='mp4 or mov. Click to browse.';$('mainTools').hidden=true;$('go').disabled=true;status('Video removed. Add a video to begin.')}
+  else{hasGame=false;$('gameName').textContent='Loops silently under your video.';$('gameTools').hidden=true}
+  refresh();drawFrame(null,0);
+}
+['main','game'].forEach(k=>$('rm'+(k==='main'?'Main':'Game')).addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(busy)return;clearDrop(k)}));
 
 function lenInfo(){
-  const D=main.duration||0,auto=$('lenmode').dataset.v==='auto',cauto=$('cntmode').dataset.v==='auto';
+  const D=Math.max(0,trimB()-trimA()),auto=$('lenmode').dataset.v==='auto',cauto=$('cntmode').dataset.v==='auto';
   let L=auto?(D?(D<=75?Math.floor(D):D<=600?45:60):45):+$('len').value;
   if(D)L=Math.max(1,Math.min(L,Math.floor(D)));
   const N=cauto?(D?($('mode').dataset.v==='even'?Math.min(10,Math.ceil(D/L)):Math.min(5,Math.max(1,Math.round(D/L/2)))):3):+$('count').value;
   return{D,L,N,auto,cauto};
 }
 function plan(){
-  const{D,L,N}=lenInfo(),segs=[];
-  for(let i=0;i<N&&i*L<D;i++)segs.push({start:i*L,end:Math.min(D,(i+1)*L)});
+  const{D,L,N}=lenInfo(),segs=[],a=trimA();
+  if($('mode').dataset.v==='off')return D?[{start:a,end:a+D}]:[];
+  for(let i=0;i<N&&i*L<D;i++)segs.push({start:a+i*L,end:a+Math.min(D,(i+1)*L)});
   return segs;
 }
 function refresh(){
@@ -307,9 +446,15 @@ function refresh(){
   $('narrOpts').hidden=!$('narr').checked;
   $('duckRow').hidden=$('mute').checked;
   $('musOpts').hidden=!$('mus_on').checked;
+  $('cutOpts').hidden=v('mode')==='off';
+  $('gUp').hidden=v('gsrc')!=='upload';$('gBuilt').hidden=v('gsrc')!=='builtin';
   $('len').hidden=v('lenmode')==='auto';$('count').hidden=v('cntmode')==='auto';$('mvol').hidden=v('mvmode')==='auto';
   $('autoOpts').hidden=v('capmode')!=='auto';$('manOpts').hidden=v('capmode')!=='manual';
-  $('capNote').textContent={auto:'Listens to the video’s speech and captions it live as it plays. Chrome’s speech service does the listening and may send the audio to Google.',manual:$('narr').checked?'The narrator reads this text and it shows as captions.':'Type or paste text, or an .srt file with timings.',off:'No captions will be added.'}[v('capmode')];
+  const ns=v('nsrc'),ve=v('veng');
+  $('nAuto').hidden=ns!=='auto';$('nsrcNote').hidden=ns!=='auto';$('nTextNote').hidden=ns!=='text';
+  $('vAI').hidden=ve!=='ai';$('vBr').hidden=ve!=='browser';$('vBr2').hidden=ve!=='browser';
+  $('vengNote').textContent=ve==='ai'?'A natural voice made on your device and saved straight into the video. Downloads once the first time you use it. English only, so use Browser voice for other languages.':'Your browser’s own voices. Instant, but browsers can’t save them into the video unless you share the tab’s audio (below).';
+  $('capNote').textContent={auto:'Transcribes the video’s speech on your device with Whisper (downloads about 80 MB the first time) and shows timed captions. When the narrator talks, the captions show the narrator’s words.',manual:$('narr').checked&&ns==='text'?'The narrator reads this text and it shows as captions.':'Type or paste text, or an .srt file with timings.',off:'No captions will be added.'}[v('capmode')];
   const{D,L,N,auto,cauto}=lenInfo();
   $('lenV').textContent=auto?'Auto · '+fmt(L):L+'s';
   $('countV').textContent=cauto?'Auto · '+N:N;
@@ -318,7 +463,7 @@ function refresh(){
   let n,total;
   if(v('mode')==='auto'){n=Math.min(N,Math.floor(D/L));total=n*L}
   else{const s=plan();n=s.length;total=s.reduce((a,c)=>a+c.end-c.start,0)}
-  $('sumBig').textContent=fmt(total);$('sumN').textContent=n;$('sumEach').textContent=fmt(L);
+  $('sumBig').textContent=fmt(total);$('sumN').textContent=n;$('sumEach').textContent=fmt(v('mode')==='off'?D:L);
 }
 
 function loadVoices(){
@@ -333,17 +478,129 @@ function say(text){
   u.pitch=T.p;u.rate=+$('rate').value*T.r;speechSynthesis.speak(u);
 }
 
-function cover(v,x,y,w,h){
-  const vw=v.videoWidth,vh=v.videoHeight;if(!vw)return;
-  const s=Math.max(w/vw,h/vh),dw=vw*s,dh=vh*s;
+const FULL={x:0,y:0,w:1,h:1};
+let crops={main:{...FULL},game:{...FULL}};
+function srcRect(v,c){c=c||FULL;const vw=v.videoWidth,vh=v.videoHeight;return[c.x*vw,c.y*vh,Math.max(1,c.w*vw),Math.max(1,c.h*vh)]}
+function cover(v,x,y,w,h,c){
+  if(!v.videoWidth)return;const[sx,sy,sw,sh]=srcRect(v,c);
+  const s=Math.max(w/sw,h/sh),dw=sw*s,dh=sh*s;
   ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
-  ctx.drawImage(v,x+(w-dw)/2,y+(h-dh)/2,dw,dh);ctx.restore();
+  ctx.drawImage(v,sx,sy,sw,sh,x+(w-dw)/2,y+(h-dh)/2,dw,dh);ctx.restore();
 }
-function contain(v,x,y,w,h){
-  const vw=v.videoWidth,vh=v.videoHeight;if(!vw)return;
-  const s=Math.min(w/vw,h/vh),dw=vw*s,dh=vh*s;
-  ctx.drawImage(v,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
+function contain(v,x,y,w,h,c){
+  if(!v.videoWidth)return;const[sx,sy,sw,sh]=srcRect(v,c);
+  const s=Math.min(w/sw,h/sh),dw=sw*s,dh=sh*s;
+  ctx.drawImage(v,sx,sy,sw,sh,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
 }
+
+/* ---------- Built-in game: ball in spinning rings ---------- */
+const TAU=Math.PI*2;
+const BG={rings:[],ball:null,frags:[],sparks:[],trail:[],cur:0,endT:0,last:0,passing:false,shake:0,round:0,mode:'classic'};
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const angDist=(a,b)=>{let d=((a-b)%TAU+TAU)%TAU;return Math.min(d,TAU-d)};
+function bgNew(){
+  const n=+$('grings').value,mode=$('gmode').dataset.v,sp=+$('gspin').value/100;
+  const rin=n>1?0.24:0.6,rout=0.97,step=n>1?(rout-rin)/(n-1):0.4;
+  const r=Math.min(0.042,Math.max(0.016,step*0.3)),hue0=rnd(0,360),dir=Math.random()<.5?1:-1;
+  BG.mode=mode;BG.round++;BG.rings=[];
+  for(let i=0;i<n;i++){
+    const R=n>1?rin+step*i:rin,minGap=2*Math.asin(Math.min(1,r/R))*3.1+0.04;
+    const maxGap=mode==='classic'?rnd(0.7,1.0):Math.max(minGap*3.2,0.95);
+    BG.rings.push({R,rot:rnd(0,TAU),spd:(mode==='shrink'?1.25:1)*sp*rnd(0.7,1.5)*(i%2?-dir:dir),
+      gap:mode==='classic'?maxGap:(i===0?maxGap:minGap),maxGap,minGap,grow:0,hue:(hue0+i*(280/Math.max(1,n-1)))%360,flash:0});
+  }
+  const a=rnd(0,TAU);
+  BG.ball={x:0,y:0,vx:Math.cos(a)*0.7,vy:-0.6,r};
+  BG.cur=0;BG.ringT=0;BG.endT=0;BG.passing=false;BG.frags=[];BG.sparks=[];BG.trail=[];BG.shake=0;BG.last=0;
+}
+function bgShatter(ring){
+  const n=Math.round(14+ring.R*34),span=TAU-ring.gap,st=ring.rot+ring.gap/2;
+  for(let i=0;i<n;i++){
+    const a=st+span*(i+.5)/n,ca=Math.cos(a),sa=Math.sin(a),out=rnd(0.35,1.05);
+    BG.frags.push({x:ca*ring.R,y:sa*ring.R,vx:ca*out+rnd(-.25,.25),vy:sa*out+rnd(-.5,.1),rot:a+Math.PI/2,vr:rnd(-9,9),len:span*ring.R/n*0.9,hue:ring.hue,life:1});
+  }
+  for(let i=0;i<26;i++){const a=rnd(0,TAU),s=rnd(.3,1.4);BG.sparks.push({x:BG.ball.x,y:BG.ball.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,hue:ring.hue,life:1})}
+  BG.shake=0.025;
+}
+function bgPhys(h){
+  const b=BG.ball,G=1.7,ring=BG.rings[BG.cur];
+  b.vy+=G*h;b.x+=b.vx*h;b.y+=b.vy*h;
+  if(!ring)return;
+  const d=Math.hypot(b.x,b.y)||1e-6;
+  if(BG.passing){
+    if(d-b.r>ring.R){bgShatter(ring);BG.cur++;BG.ringT=0;BG.passing=false;
+      const nx=BG.rings[BG.cur];if(nx&&BG.mode==='shrink'){nx.grow=1}}
+    else if(d+b.r<ring.R)BG.passing=false;
+    return;
+  }
+  if(d+b.r>=ring.R){
+    const ang=Math.atan2(b.y,b.x),margin=Math.asin(Math.min(1,b.r/ring.R));
+    if(angDist(ang,ring.rot)<=ring.gap/2-margin*0.9){BG.passing=true;return}
+    const nx=b.x/d,ny=b.y/d,vn=b.vx*nx+b.vy*ny;
+    if(vn>0){b.vx-=2*vn*nx;b.vy-=2*vn*ny}
+    b.x=nx*(ring.R-b.r);b.y=ny*(ring.R-b.r);
+    // keep it lively: aim for bounces that reach near the top of the ring
+    const target=Math.sqrt(Math.max(0.3,2*G*(b.y+ring.R*0.82))),sp=Math.hypot(b.vx,b.vy)||1,j=rnd(-0.09,0.09);
+    const k=Math.max(0.55,target)/sp,c=Math.cos(j),s=Math.sin(j),vx=b.vx*k,vy=b.vy*k;
+    b.vx=vx*c-vy*s;b.vy=vx*s+vy*c;
+    if(b.vx*nx+b.vy*ny>0){b.vx-=2*(b.vx*nx+b.vy*ny)*nx;b.vy-=2*(b.vx*nx+b.vy*ny)*ny}
+    ring.flash=1;
+    for(let i=0;i<4;i++){const a=Math.atan2(-ny,-nx)+rnd(-1,1),s=rnd(.2,.6);BG.sparks.push({x:b.x+nx*b.r,y:b.y+ny*b.r,vx:Math.cos(a)*s,vy:Math.sin(a)*s,hue:ring.hue,life:.6})}
+  }
+}
+function bgStep(dt){
+  BG.ringT=(BG.ringT||0)+dt;
+  const sub=8,h=dt/sub;
+  for(const r of BG.rings){r.rot+=r.spd*dt;r.flash=Math.max(0,r.flash-dt*4)}
+  if(BG.mode==='shrink'){
+    const r=BG.rings[BG.cur];
+    if(r){
+      if(r.grow>0){r.grow=Math.max(0,r.grow-dt*2.2);r.gap+=(r.maxGap-r.gap)*Math.min(1,dt*9)}
+      else r.gap=Math.max(r.minGap*(1+Math.max(0,BG.ringT-15)*0.05),r.gap-dt*r.maxGap*0.12);
+    }
+  }
+  for(let i=0;i<sub;i++)bgPhys(h);
+  const b=BG.ball;BG.trail.push([b.x,b.y]);if(BG.trail.length>14)BG.trail.shift();
+  for(const f of BG.frags){f.vy+=1.6*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.rot+=f.vr*dt;f.life-=dt*0.75}
+  for(const s of BG.sparks){s.vy+=1.2*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt*1.6}
+  BG.frags=BG.frags.filter(f=>f.life>0);BG.sparks=BG.sparks.filter(s=>s.life>0);
+  BG.shake=Math.max(0,BG.shake-dt*0.12);
+  if(BG.cur>=BG.rings.length){BG.endT+=dt;if(BG.endT>1.8)bgNew()}
+}
+function drawBG(x,y,w,h){
+  if(!BG.ball)bgNew();
+  const now=performance.now()/1000,dt=BG.last?Math.min(0.05,Math.max(0,now-BG.last)):1/60;BG.last=now;
+  bgStep(dt);
+  ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
+  const gr=ctx.createRadialGradient(x+w/2,y+h/2,0,x+w/2,y+h/2,Math.max(w,h)*0.7);
+  gr.addColorStop(0,'#14161d');gr.addColorStop(1,'#05060a');ctx.fillStyle=gr;ctx.fillRect(x,y,w,h);
+  const S=Math.min(w,h)/2*0.92,sh=BG.shake*S;
+  const cx=x+w/2+rnd(-sh,sh),cy=y+h/2+rnd(-sh,sh),P=(px,py)=>[cx+px*S,cy+py*S];
+  const lw=Math.max(2,S*0.011);ctx.lineCap='round';
+  BG.rings.forEach((r,i)=>{
+    if(i<BG.cur)return;
+    const a0=r.rot+r.gap/2,a1=r.rot+TAU-r.gap/2,cur=i===BG.cur;
+    ctx.beginPath();ctx.arc(cx,cy,r.R*S,a0,a1);
+    ctx.strokeStyle='hsla('+r.hue+',95%,60%,'+(cur?0.28:0.12)+')';ctx.lineWidth=lw*(cur?4.5:3)+r.flash*lw*4;ctx.stroke();
+    ctx.beginPath();ctx.arc(cx,cy,r.R*S,a0,a1);
+    ctx.strokeStyle='hsl('+r.hue+',95%,'+(cur?66+r.flash*25:52)+'%)';ctx.lineWidth=lw*(cur?1.3:1)+r.flash*lw;ctx.stroke();
+  });
+  for(const f of BG.frags){const[px,py]=P(f.x,f.y),l=f.len*S/2;
+    ctx.save();ctx.translate(px,py);ctx.rotate(f.rot);ctx.globalAlpha=Math.max(0,f.life);
+    ctx.strokeStyle='hsl('+f.hue+',95%,62%)';ctx.lineWidth=lw*1.3;ctx.beginPath();ctx.moveTo(-l,0);ctx.lineTo(l,0);ctx.stroke();ctx.restore()}
+  for(const s of BG.sparks){const[px,py]=P(s.x,s.y);ctx.globalAlpha=Math.max(0,s.life);ctx.fillStyle='hsl('+s.hue+',100%,70%)';ctx.beginPath();ctx.arc(px,py,Math.max(1.5,S*0.007),0,TAU);ctx.fill()}
+  ctx.globalAlpha=1;
+  const b=BG.ball,br=b.r*S,hue=(BG.rings[Math.min(BG.cur,BG.rings.length-1)]||{hue:0}).hue;
+  BG.trail.forEach(([tx,ty],i)=>{const[px,py]=P(tx,ty),k=(i+1)/BG.trail.length;ctx.globalAlpha=k*0.35;ctx.fillStyle='hsl('+hue+',100%,70%)';ctx.beginPath();ctx.arc(px,py,br*k,0,TAU);ctx.fill()});
+  ctx.globalAlpha=1;const[bx,by]=P(b.x,b.y);
+  ctx.fillStyle='hsla('+hue+',100%,70%,.35)';ctx.beginPath();ctx.arc(bx,by,br*1.9,0,TAU);ctx.fill();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(bx,by,br,0,TAU);ctx.fill();
+  const left=BG.rings.length-BG.cur;
+  ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='800 '+Math.round(Math.max(18,h*0.055))+'px system-ui,Arial,sans-serif';ctx.textAlign='left';ctx.textBaseline='top';
+  ctx.fillText(left>0?left+' left':'Next round…',x+18,y+14);
+  ctx.restore();
+}
+const gameOn=()=>$('gsrc').dataset.v==='builtin'||hasGame;
 function idle(){
   ctx.fillStyle='#0e0f12';ctx.fillRect(0,0,W,H);
   ctx.fillStyle='#c6f432';ctx.fillRect(0,H*0.62,W,H*0.38);
@@ -368,25 +625,30 @@ function captionAt(seg,t){
   const p=Math.min(1,Math.max(0,(t-seg.start)/(seg.end-seg.start)));
   return parts[Math.min(parts.length-1,Math.floor(p*parts.length))]||'';
 }
-let liveText='',liveAt=0,recog=null,recOn=false;
-function liveCaption(){return performance.now()-liveAt<2200?liveText.split(' ').slice(-5).join(' '):''}
-function currentCaption(seg,t){const m=$('capmode').dataset.v;return m==='off'?'':m==='auto'?liveCaption():captionAt(seg,t)}
+const isCue=t=>/^\s*[\[(♪*]/.test(t);
+function dialogueAt(seg,rel){
+  if(!seg.tr)return '';
+  const c=seg.tr.find(c=>rel>=c.a&&rel<=c.z+0.3&&!isCue(c.text));if(!c)return '';
+  const p=c.parts||(c.parts=chunks(c.text,4)),k=Math.floor((rel-c.a)/Math.max(0.3,c.z-c.a)*p.length);
+  return p[Math.max(0,Math.min(p.length-1,k))]||'';
+}
+function narrAt(seg,rel){
+  const l=(seg.lines||[]).find(l=>rel>=l.t&&rel<l.t+l.dur);if(!l)return '';
+  const p=l.parts||(l.parts=chunks(l.text,4));
+  return p[Math.min(p.length-1,Math.floor((rel-l.t)/l.dur*p.length))]||'';
+}
+function currentCaption(seg,t){
+  const m=$('capmode').dataset.v;if(m==='off')return '';
+  const rel=t-seg.start,n=narrAt(seg,rel);if(n)return n;
+  if(m==='auto')return dialogueAt(seg,rel);
+  if(seg.lines&&seg.lines.length)return '';
+  return captionAt(seg,t);
+}
 function previewCaption(){
   const m=$('capmode').dataset.v;if(m==='off')return '';
   const raw=$('caps').value.trim();
   return m==='manual'&&raw&&!raw.includes('-->')?chunks(raw)[0]:'Your captions look like this';
 }
-function startRecog(track){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR||!('processLocally' in SR.prototype)||!track)return false;
-  try{
-    recog=new SR();recog.continuous=true;recog.interimResults=true;recog.lang=$('lang').value;
-    recog.onresult=e=>{const r=e.results[e.results.length-1];liveText=r[0].transcript.trim();liveAt=performance.now()};
-    recog.onend=()=>{if(recOn)try{recog.start(track)}catch(_){}};
-    recog.start(track);recOn=true;return true;
-  }catch(_){return false}
-}
-function stopRecog(){recOn=false;try{recog&&recog.stop()}catch(_){}liveText=''}
 function drawCaption(text){
   if(!text)return;
   const size=+$('csize').value;
@@ -399,115 +661,339 @@ function drawCaption(text){
     ctx.lineWidth=size/4;ctx.strokeStyle='#000';ctx.strokeText(l,W/2,y);
     ctx.fillStyle=$('ccolor').dataset.v;ctx.fillText(l,W/2,y)});
 }
+const bgc=document.createElement('canvas'),bgx=bgc.getContext('2d'),bgc2=document.createElement('canvas'),bgx2=bgc2.getContext('2d');
+function blurBg(top){
+  // draw the frame tiny, soften it a little, then stretch it: looks like a heavy blur for a fraction of the cost
+  const w=48,h=Math.max(8,Math.round(48*top/W));
+  if(bgc.width!==w||bgc.height!==h){bgc.width=w;bgc.height=h;bgc2.width=w;bgc2.height=h}
+  const[sx,sy,sw,sh]=srcRect(main,crops.main),sc=Math.max(w/sw,h/sh),dw=sw*sc,dh=sh*sc;
+  bgx.imageSmoothingQuality='low';bgx.drawImage(main,sx,sy,sw,sh,(w-dw)/2,(h-dh)/2,dw,dh);
+  bgx2.clearRect(0,0,w,h);try{bgx2.filter='blur(2px)'}catch(_){}bgx2.drawImage(bgc,0,0);bgx2.filter='none';
+  ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(bgc2,2,2,w-4,h-4,0,0,W,top);
+  ctx.fillStyle='rgba(0,0,0,.42)';ctx.fillRect(0,0,W,top);ctx.restore();
+}
 function drawFrame(seg,t){
-  if(!main.videoWidth){idle();return}
-  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
-  const g=hasGame?H*(+$('gamePct').value/100):0,top=H-g;
-  if($('fit').dataset.v==='cover')cover(main,0,0,W,top);
-  else{
-    ctx.save();ctx.beginPath();ctx.rect(0,0,W,top);ctx.clip();
-    try{ctx.filter='blur(24px) brightness(.6)'}catch(_){}
-    cover(main,-20,-20,W+40,top+40);ctx.filter='none';ctx.restore();
-    contain(main,0,0,W,top);
+  const builtin=$('gsrc').dataset.v==='builtin',g=gameOn()?H*(+$('gamePct').value/100):0,top=H-g;
+  if(!main.videoWidth){
+    if(!builtin){idle();return}
+    ctx.fillStyle='#0e0f12';ctx.fillRect(0,0,W,top);
+    ctx.fillStyle='#6a6f78';ctx.font='700 34px system-ui,Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('Your video goes here',W/2,top/2);drawBG(0,top,W,g);return;
   }
-  if(hasGame)cover(game,0,top,W,g);
+  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  if($('fit').dataset.v==='cover')cover(main,0,0,W,top,crops.main);
+  else{
+    blurBg(top);
+    contain(main,0,0,W,top,crops.main);
+  }
+  if(g){if(builtin)drawBG(0,top,W,g);else cover(game,0,top,W,g,crops.game)}
   drawCaption(seg?currentCaption(seg,t):previewCaption());
 }
 
-async function analyze(file,L,N){
-  status('Finding the best parts…');
-  const buf=await file.arrayBuffer();
+/* ---------- AI: hearing (Whisper), writing, speaking (Kokoro) ---------- */
+const TFURL='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3';
+const KOKURL='https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js';
+const WLANG={'en-US':'english','es-ES':'spanish','fr-FR':'french','de-DE':'german','it-IT':'italian','pt-BR':'portuguese','tr-TR':'turkish','hr-HR':'croatian'};
+const LNAME={'en-US':'English','es-ES':'Spanish','fr-FR':'French','de-DE':'German','it-IT':'Italian','pt-BR':'Portuguese','tr-TR':'Turkish','hr-HR':'Croatian'};
+let asrP=null,ttsP=null,decoded=null,narrTalking=false;
+const prog=label=>d=>{if(d&&d.status==='progress'&&d.total>2e6)status(label+'… '+Math.round(d.progress||0)+'%  ('+Math.round(d.total/1e6)+' MB file, only downloads once)')};
+function loadASR(){
+  if(!asrP)asrP=(async()=>{status('Loading the listening model…');const T=await import(TFURL);
+    return T.pipeline('automatic-speech-recognition','Xenova/whisper-base',{progress_callback:prog('Downloading listening model')})})().catch(e=>{asrP=null;throw e});
+  return asrP;
+}
+function loadTTS(){
+  if(!ttsP)ttsP=(async()=>{status('Loading the AI voice…');const K=await import(KOKURL);
+    const hi=$('vq').dataset.v==='high',id='onnx-community/Kokoro-82M-v1.0-ONNX',pc=prog('Downloading AI voice');
+    if(hi&&navigator.gpu){try{return await K.KokoroTTS.from_pretrained(id,{dtype:'fp32',device:'webgpu',progress_callback:pc})}catch(e){console.warn('webgpu voice failed',e)}}
+    return K.KokoroTTS.from_pretrained(id,{dtype:hi?'fp32':'q8',device:'wasm',progress_callback:pc})})().catch(e=>{ttsP=null;throw e});
+  return ttsP;
+}
+async function getDecoded(){
+  if(decoded&&decoded.f===mainFile)return decoded.b;
   const A=new (window.AudioContext||window.webkitAudioContext)();
-  const a=await A.decodeAudioData(buf);
+  const b=await A.decodeAudioData(await mainFile.arrayBuffer());try{A.close()}catch(_){}
+  decoded={f:mainFile,b};return b;
+}
+async function slice16k(buf,a,b){
+  const len=Math.max(0.5,b-a),oc=new OfflineAudioContext(1,Math.ceil(len*16000),16000),s=oc.createBufferSource();
+  s.buffer=buf;s.connect(oc.destination);s.start(0,a,len);return (await oc.startRendering()).getChannelData(0);
+}
+function loudness(d){const o=[];for(let i=0;i<d.length;i+=8000){let q=0,n=0;for(let j=i;j<Math.min(d.length,i+8000);j+=4){q+=d[j]*d[j];n++}o.push(Math.sqrt(q/Math.max(1,n)))}return o}
+async function hear(seg){
+  const d=await slice16k(await getDecoded(),seg.start,seg.end),len=seg.end-seg.start;
+  seg.loud=loudness(d);
+  const asr=await loadASR();
+  const r=await asr(d,{return_timestamps:true,chunk_length_s:30,stride_length_s:5,language:WLANG[$('lang').value]||'english',task:'transcribe'});
+  seg.tr=(r.chunks&&r.chunks.length?r.chunks:[{text:r.text||'',timestamp:[0,len]}]).map(c=>{
+    const a=(c.timestamp&&c.timestamp[0])||0,z=c.timestamp&&c.timestamp[1]!=null?c.timestamp[1]:Math.min(len,a+4);
+    return{a,z:Math.max(a+0.3,z),text:(c.text||'').trim()}}).filter(c=>c.text);
+}
+function quietGaps(seg){
+  const len=seg.end-seg.start,g=[];let p=0;
+  for(const c of (seg.tr||[]).filter(c=>!isCue(c.text))){if(c.a-p>=2.2)g.push({a:p,z:c.a});p=Math.max(p,c.z)}
+  if(len-p>=2.2)g.push({a:p,z:len});return g;
+}
+function loudMoments(seg){
+  const L=seg.loud||[],avg=L.reduce((a,b)=>a+b,0)/Math.max(1,L.length),o=[];
+  L.forEach((v,i)=>{const t=i*0.5;if(v>avg*2&&v>0.05&&(!o.length||t-o[o.length-1]>2.5))o.push(t)});return o;
+}
+const STYLES={recap:'a fast, gripping movie-recap Shorts channel that explains what is going on',story:'a calm, gripping storyteller',hype:'an extremely hyped, high-energy commentator',horror:'a creepy horror storyteller who builds dread',funny:'a sarcastic, funny commentator who roasts what happens',doc:'a calm nature-documentary narrator'};
+function promptFor(seg,withFrames){
+  const len=seg.end-seg.start,style=$('nstyle').dataset.v,maxWords=Math.max(8,Math.round(len*2.6*0.55));
+  const tr=(seg.tr||[]).map(c=>'['+c.a.toFixed(1)+'-'+c.z.toFixed(1)+'s] '+c.text).join('\n')||'(nothing clear was said)';
+  const gaps=quietGaps(seg).map(g=>g.a.toFixed(1)+'-'+g.z.toFixed(1)+'s').join(', ')||'none';
+  const loud=loudMoments(seg).map(t=>t.toFixed(1)+'s').join(', ')||'none';
+  const sys='You are the voice-over narrator for a short vertical video clip. Narrate like '+STYLES[style]+'. Tell the viewer what is happening, in present tense and third person. You know what can be heard (the transcript, with sounds in brackets)'+(withFrames?' and a few frames from the clip':'')+', so work out the situation sensibly, but do not invent names that are never said; say "this guy", "the woman", "they" and so on. Keep every line under 16 words. Put lines mostly in the quiet stretches so you do not talk over dialogue. The first line starts at t=0 and hooks the viewer. Use at most '+maxWords+' words in total. Write in '+LNAME[$('lang').value]+'. Reply with ONLY JSON in this form: {"lines":[{"t":0,"text":"..."}]} where t is seconds from the clip start, between 0 and '+Math.max(0,len-2).toFixed(0)+'.';
+  const user='Clip length: '+len.toFixed(1)+'s\nTranscript:\n'+tr+'\nQuiet stretches: '+gaps+'\nLoud moments at: '+loud;
+  return{sys,user};
+}
+function parseLines(txt,len){
+  const m=String(txt).match(/\{[\s\S]*\}/);if(!m)throw new Error('the writer gave an unreadable reply');
+  const j=JSON.parse(m[0]);
+  return (j.lines||[]).filter(l=>l&&l.text).map(l=>({t:Math.max(0,Math.min(len-1,+l.t||0)),text:String(l.text).trim()}));
+}
+async function grabFrames(seg,n=4){
+  const o=[],c=document.createElement('canvas'),vw=main.videoWidth,vh=main.videoHeight,s=Math.min(1,512/Math.max(vw,vh));
+  c.width=Math.round(vw*s);c.height=Math.round(vh*s);const x=c.getContext('2d');
+  for(let i=0;i<n;i++){main.currentTime=seg.start+(seg.end-seg.start)*(i+0.5)/n;
+    await Promise.race([once(main,'seeked'),new Promise(r=>setTimeout(r,1500))]);
+    x.drawImage(main,0,0,c.width,c.height);o.push(c.toDataURL('image/jpeg',0.7).split(',')[1])}
+  return o;
+}
+async function writeClaude(seg,key){
+  const P=promptFor(seg,true),fr=await grabFrames(seg);
+  const content=[...fr.map(d=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:d}})),{type:'text',text:P.user+'\n(The images are evenly spaced frames from the clip, in order.)'}];
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:'claude-haiku-5-5',max_tokens:1200,system:P.sys,messages:[{role:'user',content}]})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error((j.error&&j.error.message)||('Claude API error '+r.status));
+  return parseLines((j.content||[]).map(c=>c.text||'').join(''),seg.end-seg.start);
+}
+const chromeLM=()=>window.LanguageModel||(window.ai&&window.ai.languageModel)||null;
+async function lmAvail(){
+  const LM=chromeLM();if(!LM)return 'no';
+  try{if(LM.availability)return await LM.availability();const c=await LM.capabilities();return c.available==='readily'?'available':c.available==='after-download'?'downloadable':'no'}catch(_){return 'no'}
+}
+const lmOK=a=>['available','downloadable','downloading','readily'].includes(a);
+async function writeChrome(seg){
+  const LM=chromeLM(),P=promptFor(seg,false);
+  const sess=await LM.create({initialPrompts:[{role:'system',content:P.sys}],systemPrompt:P.sys,
+    monitor(m){m.addEventListener('downloadprogress',e=>status('Downloading Chrome’s built-in AI… '+Math.round(e.loaded<=1?e.loaded*100:e.loaded/(e.total||1)*100)+'%'))}});
+  const schema={type:'object',properties:{lines:{type:'array',items:{type:'object',properties:{t:{type:'number'},text:{type:'string'}},required:['t','text']}}},required:['lines']};
+  let out;try{out=await sess.prompt(P.user,{responseConstraint:schema})}catch(_){out=await sess.prompt(P.user)}
+  try{sess.destroy()}catch(_){}
+  return parseLines(out,seg.end-seg.start);
+}
+const BASIC={
+  recap:{open:['So this happens.','Watch what happens next.','Here’s where it gets interesting.'],quote:['They say “{q}”, and things shift.','Then we hear “{q}”.','“{q}”, and nobody’s ready for what comes next.'],loud:['Then everything goes off.','And suddenly, chaos.','Things escalate fast.'],quiet:['For a moment, it goes quiet.','Nobody moves.'],cue:['You can hear {c}.']},
+  story:{open:['It started like any other moment.','Nobody expected what came next.'],quote:['And then someone says, “{q}”.','“{q}”, they say, and everything changes.'],loud:['And then, without warning, it all breaks loose.'],quiet:['For a while, there’s only silence.'],cue:['Somewhere, {c}.']},
+  hype:{open:['Bro, you are NOT ready for this!','Okay, watch this, this is crazy!'],quote:['They just said “{q}”, are you kidding me?!','“{q}”! No way!'],loud:['OH MY GOSH!','It just went crazy!','Let’s GO!'],quiet:['Wait for it…','Hold on, hold on…'],cue:['Did you hear that? {c}!']},
+  horror:{open:['Something is very wrong here.','No one knew what was waiting for them.'],quote:['“{q}”. They shouldn’t have said that.','A voice whispers, “{q}”.'],loud:['And then, it happens.','Something is coming.'],quiet:['It’s quiet. Too quiet.','They wait. Listening.'],cue:['In the dark, {c}.']},
+  funny:{open:['Okay, this is going great already.','Bold strategy, let’s see how it plays out.'],quote:['“{q}”. Sure, buddy.','“{q}”. Great plan, really.'],loud:['Well, that escalated.','And it’s chaos. Of course.'],quiet:['Awkward silence. Love it.','Nobody knows what to do.'],cue:['Oh good, {c}. Very normal.']},
+  doc:{open:['Here, we observe a rare moment.','In this habitat, tension is building.'],quote:['One of them calls out, “{q}”.','The message is clear: “{q}”.'],loud:['Suddenly, the calm is broken.','A dramatic turn of events.'],quiet:['A pause, as the group takes stock.','Stillness returns.'],cue:['Listen closely: {c}.']}
+};
+function writeBasic(seg){
+  const len=seg.end-seg.start,S=BASIC[$('nstyle').dataset.v]||BASIC.recap,pick=a=>a[Math.floor(Math.random()*a.length)];
+  const maxWords=Math.max(8,Math.round(len*2.6*0.5)),out=[{t:0,text:pick(S.open)}],tr=seg.tr||[],loud=loudMoments(seg);
+  let words=out[0].text.split(' ').length;
+  for(const g of quietGaps(seg)){
+    if(g.a<1.5)continue;
+    const prev=[...tr].reverse().find(c=>c.z<=g.a+0.3&&!isCue(c.text)),cue=tr.find(c=>isCue(c.text)&&c.a>=g.a-0.5&&c.a<g.z),lm=loud.find(t=>t>=g.a&&t<g.z);
+    let text;
+    if(lm!=null&&Math.random()<.6)text=pick(S.loud);
+    else if(prev){const q=prev.text.replace(/[“”"]/g,'').split(/\s+/).slice(0,7).join(' ').replace(/[,.;:!?]+$/,'');text=pick(S.quote).replace('{q}',q)}
+    else if(cue){const c=cue.text.replace(/[\[\]()♪*]/g,'').trim().toLowerCase();text=c?pick(S.cue).replace('{c}',c):pick(S.quiet)}
+    else text=pick(S.quiet);
+    const w=text.split(' ').length;if(words+w>maxWords)break;words+=w;
+    out.push({t:g.a+0.3,text});
+  }
+  return out;
+}
+function textLines(seg){
+  const raw=$('caps').value.trim();if(!raw)return [];
+  if(raw.includes('-->'))return parseSRT(raw).filter(c=>c.a>=seg.start&&c.a<seg.end).map(c=>({t:c.a-seg.start,text:c.text}));
+  return (raw.match(/[^.!?]+[.!?]*/g)||[raw]).map(x=>x.trim()).filter(Boolean).map(x=>({t:0.3,text:x}));
+}
+function toBuf(a){const b=ac.createBuffer(1,a.audio.length,a.sampling_rate);b.copyToChannel(a.audio,0);return b}
+async function voiceLines(seg,useAI,label){
+  const rate=+$('rate').value,lines=seg.lines||[];
+  if(useAI){const tts=await loadTTS();
+    for(let i=0;i<lines.length;i++){status(label+' line '+(i+1)+' of '+lines.length+'…');
+      const b=toBuf(await tts.generate(lines[i].text,{voice:$('kvoice').value,speed:rate}));lines[i].buf=b;lines[i].dur=b.duration}}
+  else{const r=rate*(TONES[curTone]||TONES.normal).r;lines.forEach(l=>{l.buf=null;l.dur=Math.max(1,l.text.split(/\s+/).length/2.7/r)})}
+  const len=seg.end-seg.start,out=[];let end=0;
+  for(const l of lines.sort((a,b)=>a.t-b.t)){l.t=Math.max(l.t,out.length?end+0.25:l.t);if(l.t>len-0.8)break;out.push(l);end=l.t+l.dur}
+  seg.lines=out;
+}
+async function updWriter(){
+  const key=$('ckey').value.trim();let t,n;
+  if(key){t='Claude';n='Uses your API key. Claude reads what’s heard and also looks at frames from each clip.'}
+  else{const a=await lmAvail();
+    if(lmOK(a)){t='Chrome built-in AI';n=a==='available'?'Free and runs on your device.':'Free and runs on your device. Chrome downloads it the first time it’s used.'}
+    else{t='Basic';n='This browser has no built-in AI writer, so the narration uses simple lines based on what’s heard. For real descriptions of what’s happening, add a Claude API key below.'}}
+  $('nwriterV').textContent=t;$('nwriterNote').textContent=n;
+}
+
+async function analyze(file,L,N,lo,hi){
+  status('Finding the best parts…');
+  const a=await getDecoded();
   const d=a.getChannelData(0),sr=a.sampleRate,n=Math.floor(a.duration),e=new Float64Array(n+1);
   for(let s=0;s<n;s++){let sum=0;for(let j=s*sr;j<(s+1)*sr;j+=40)sum+=d[j]*d[j];e[s+1]=e[s]+sum}
-  const c=[];for(let s=0;s+L<=n;s+=2)c.push({start:s,end:s+L,score:e[s+L]-e[s]});
+  const s0=Math.ceil(lo),s1=Math.min(n,Math.floor(hi));
+  const c=[];for(let s=s0;s+L<=s1;s+=2)c.push({start:s,end:s+L,score:e[s+L]-e[s]});
+  if(!c.length)throw new Error('range too short');
   c.sort((x,y)=>y.score-x.score);
   const pick=[];
   for(const x of c){if(pick.length>=N)break;if(pick.every(p=>x.start>=p.end||x.end<=p.start))pick.push(x)}
   return pick.sort((x,y)=>x.start-y.start);
 }
+let ng=null,bus=null,lim=null;
 function wireAudio(){
   if(wired)return;
-  ac=new (window.AudioContext||window.webkitAudioContext)();
+  try{ac=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback',sampleRate:48000})}catch(_){ac=new (window.AudioContext||window.webkitAudioContext)()}
+  bus=ac.createGain();bus.gain.value=0.9;
+  lim=ac.createDynamicsCompressor();lim.threshold.value=-8;lim.knee.value=6;lim.ratio.value=12;lim.attack.value=0.003;lim.release.value=0.25;
+  bus.connect(lim);lim.connect(ac.destination);
   dest=ac.createMediaStreamDestination();rdest=ac.createMediaStreamDestination();mg=ac.createGain();
   an=ac.createAnalyser();an.fftSize=1024;
-  const s=ac.createMediaElementSource(main);s.connect(mg);s.connect(an);s.connect(rdest);mg.connect(dest);mg.connect(ac.destination);
-  mgm=ac.createGain();ac.createMediaElementSource(mus).connect(mgm);mgm.connect(dest);mgm.connect(ac.destination);wired=true;
+  const s=ac.createMediaElementSource(main);s.connect(mg);s.connect(an);s.connect(rdest);mg.connect(bus);
+  mgm=ac.createGain();ac.createMediaElementSource(mus).connect(mgm);mgm.connect(bus);lim.connect(dest);
+  ng=ac.createGain();ng.gain.value=1;ng.connect(bus);wired=true;
 }
 function lvl(){const b=new Uint8Array(an.fftSize);an.getByteTimeDomainData(b);let q=0;for(const x of b){const y=(x-128)/128;q+=y*y}return Math.sqrt(q/b.length)}
 function musVol(seg,t,narr,muted){
   let v;
   if($('mvmode').dataset.v==='manual')v=$('mvol').value/100;
-  else{const talk=(narr&&speechSynthesis.speaking)||(!muted&&lvl()>0.05)||(recOn&&performance.now()-liveAt<1500);v=talk?0.12:0.4}
+  else{const talk=narrTalking||(!muted&&lvl()>0.05);v=talk?0.12:0.4}
   if($('mfade').checked)v*=Math.max(0,Math.min(1,Math.min(t-seg.start,seg.end-t)/1.2));
   return v;
 }
-async function renderSeg(seg,idx,total){
+async function renderSeg(seg,idx,total,note){
   main.pause();main.currentTime=seg.start;await once(main,'seeked');
-  if(hasGame){game.currentTime=0;game.play().catch(()=>{})}
+  if(main.readyState<4)await Promise.race([once(main,'canplaythrough'),new Promise(r=>setTimeout(r,4000))]);
+  if($('gsrc').dataset.v==='builtin')bgNew();
+  else if(hasGame){game.currentTime=0;game.play().catch(()=>{})}
   const stream=cv.captureStream(30);
   const tabTracks=displayStream?displayStream.getAudioTracks():[];
   (tabTracks.length?tabTracks:dest.stream.getAudioTracks()).forEach(t=>stream.addTrack(t));
-  const narr=$('narr').checked,muted=$('mute').checked,raw=$('capmode').dataset.v==='manual'?$('caps').value.trim():'',isSRT=raw.includes('-->'),cues=isSRT?parseSRT(raw):[],len=seg.end-seg.start;
-  let capWarn='';
-  let spoken=-1;
-  const mime=['video/mp4;codecs=avc1','video/webm;codecs=vp9,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
-  const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5000000});
+  const narr=$('narr').checked,muted=$('mute').checked,duck=$('duck').value/100,lines=seg.lines||[],srcs=[];
+  lines.forEach(l=>l.on=false);
+  const mime=['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/mp4','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
+  const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8000000,audioBitsPerSecond:192000});
   const parts=[];rec.ondataavailable=e=>e.data.size&&parts.push(e.data);
   const stopped=new Promise(r=>rec.onstop=r);
   mg.gain.value=muted?0:1;
   const useMus=$('mus_on').checked&&!!mus.src;
   mus.pause();mgm.gain.value=0;
   if(useMus){
-    const md=isFinite(mus.duration)?mus.duration:0,span=md-len-1;
+    const md=isFinite(mus.duration)?mus.duration:0,len=seg.end-seg.start,span=md-len-1;
     mus.currentTime=span>1?(idx*len)%span:0;mus.loop=true;mus.volume=1;await mus.play().catch(()=>{});
   }
-  if(narr){const k=Object.keys(TONES);curTone=$('tone').dataset.v==='random'?k[Math.floor(Math.random()*k.length)]:$('tone').dataset.v;
-    main.volume=muted?1:$('duck').value/100;speechSynthesis.cancel();if(!isSRT&&raw)say(raw)}
+  speechSynthesis.cancel();
   rec.start(500);await ac.resume();
-  if($('capmode').dataset.v==='auto'&&!startRecog(rdest.stream.getAudioTracks()[0]))capWarn=' (auto captions need a newer Chrome)';
+  let held=false,hidden=false;
+  const hold=()=>{if(held)return;held=true;try{rec.pause()}catch(_){}ac.suspend();if(useMus)mus.pause();if(hasGame&&$('gsrc').dataset.v!=='builtin')game.pause()};
+  const unhold=()=>{if(!held||hidden||main.readyState<3)return;held=false;ac.resume();if(useMus)mus.play().catch(()=>{});if(hasGame&&$('gsrc').dataset.v!=='builtin')game.play().catch(()=>{});try{rec.resume()}catch(_){}};
+  const onWait=()=>hold(),onPlay=()=>unhold();
+  const onVis=()=>{if(document.hidden){hidden=true;main.pause();hold();status('Paused. Come back to this tab to keep rendering.')}else{hidden=false;main.play().then(()=>unhold()).catch(()=>{})}};
+  main.addEventListener('waiting',onWait);main.addEventListener('playing',onPlay);main.addEventListener('canplay',onPlay);document.addEventListener('visibilitychange',onVis);
   await main.play();
   await new Promise(res=>{
     (function tick(){
+      const rel=main.currentTime-seg.start;
+      for(const l of lines)if(!l.on&&rel>=l.t){l.on=true;
+        if(l.buf){const s=ac.createBufferSource();s.buffer=l.buf;s.connect(ng);s.start();srcs.push(s)}else say(l.text)}
+      narrTalking=narr&&lines.some(l=>rel>=l.t&&rel<l.t+l.dur);
+      mg.gain.setTargetAtTime(muted?0:(narrTalking?duck:1),ac.currentTime,0.08);
       drawFrame(seg,main.currentTime);
-      if(narr&&isSRT){const k=cues.findIndex(c=>main.currentTime>=c.a&&main.currentTime<=c.z);if(k>=0&&k!==spoken){spoken=k;say(cues[k].text)}}
-      const p=Math.min(1,(main.currentTime-seg.start)/(seg.end-seg.start));
+      const p=Math.min(1,rel/(seg.end-seg.start));
       $('bar').style.width=((idx+p)/total*100)+'%';
       if(useMus)mgm.gain.setTargetAtTime(musVol(seg,main.currentTime,narr,muted),ac.currentTime,0.12);
-      status('Rendering clip '+(idx+1)+' of '+total+'… '+Math.round(p*100)+'%'+capWarn);
+      status('Rendering clip '+(idx+1)+' of '+total+'… '+Math.round(p*100)+'%'+(note?'  ·  '+note:''));
       if(main.currentTime>=seg.end-0.05||main.ended)return res();
+      if(held&&!hidden&&main.readyState>=3&&!main.paused)unhold();
+      if(held)status('Waiting for the video to load…');
       requestAnimationFrame(tick);
     })();
   });
-  main.pause();game.pause();mus.pause();mus.loop=false;mgm.gain.value=1;stopRecog();speechSynthesis.cancel();main.volume=1;rec.stop();await stopped;
+  main.removeEventListener('waiting',onWait);main.removeEventListener('playing',onPlay);main.removeEventListener('canplay',onPlay);document.removeEventListener('visibilitychange',onVis);
+  if(held){held=false;ac.resume();try{rec.resume()}catch(_){}}
+  main.pause();game.pause();mus.pause();mus.loop=false;mgm.gain.value=1;narrTalking=false;
+  srcs.forEach(s=>{try{s.stop()}catch(_){}});speechSynthesis.cancel();mg.gain.value=1;rec.stop();await stopped;
   const blob=new Blob(parts,{type:mime.split(';')[0]}),ext=mime.startsWith('video/mp4')?'mp4':'webm',url=URL.createObjectURL(blob);
   const d=document.createElement('div');d.className='res';
-  d.innerHTML='<video controls playsinline src="'+url+'"></video><div><b>Clip '+(idx+1)+'</b><small>'+fmt(seg.start)+' to '+fmt(seg.end)+', '+fmt(seg.end-seg.start)+' long</small></div><a href="'+url+'" download="hypshort-'+(idx+1)+'.'+ext+'"><i data-lucide="download"></i>'+ext+'</a>';
-  $('out').appendChild(d);icons();
+  d.innerHTML='<video controls playsinline src="'+url+'"></video><div><b>Clip '+(idx+1)+'</b><small>'+fmt(seg.start)+' to '+fmt(seg.end)+', '+fmt(seg.end-seg.start)+' long</small></div><a href="'+url+'" download="hypshort-'+(idx+1)+'.'+ext+'"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>'+ext+'</a><button type="button" class="rmr" title="Remove this clip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>';
+  d.querySelector('.rmr').onclick=()=>{d.querySelector('video').pause();d.remove();setTimeout(()=>URL.revokeObjectURL(url),500)};
+  $('out').appendChild(d);
 }
 
 $('go').onclick=async()=>{
   if(busy)return;busy=true;$('go').disabled=true;$('out').innerHTML='';$('bar').style.width='0%';
+  const warns=[];
   try{
-    wireAudio();
-    if($('narr').checked&&$('tabcap').checked&&!displayStream){
+    wireAudio();await ac.resume();
+    const narr=$('narr').checked,autoN=narr&&$('nsrc').dataset.v==='auto',capAuto=$('capmode').dataset.v==='auto';
+    let useAI=narr&&$('veng').dataset.v==='ai';
+    if(narr){const k=Object.keys(TONES);curTone=$('tone').dataset.v==='random'?k[Math.floor(Math.random()*k.length)]:$('tone').dataset.v}
+    if(narr&&!useAI&&$('tabcap').checked&&!displayStream){
       try{displayStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true,preferCurrentTab:true});
-        if(!displayStream.getAudioTracks().length)status('No tab audio shared, so the narrator won’t be in the file.')}
-      catch(e){displayStream=null;status('Tab sharing was cancelled, so the narrator won’t be in the file.')}
+        if(!displayStream.getAudioTracks().length)warns.push('no tab audio shared, narrator not saved')}
+      catch(e){displayStream=null;warns.push('tab sharing cancelled, narrator not saved')}
     }
     let segs;
     if($('mode').dataset.v==='auto'){
       const{L,N}=lenInfo();
-      try{segs=await analyze(mainFile,L,N)}catch(e){status('Audio analysis failed, splitting evenly instead.');segs=plan()}
+      try{segs=await analyze(mainFile,L,N,trimA(),trimB())}catch(e){warns.push('best-parts scan failed, split evenly');$('mode').dataset.v='even';segs=plan();$('mode').dataset.v='auto'}
     }else segs=plan();
-    for(let i=0;i<segs.length;i++)await renderSeg(segs[i],i,segs.length);
+    if(!segs.length)throw new Error('nothing to render, check your start and end points');
+    const n=segs.length;
+    if(capAuto||autoN){
+      for(let i=0;i<n;i++){
+        status('Listening to clip '+(i+1)+' of '+n+'…');
+        try{await hear(segs[i]);status('Listening to clip '+(i+1)+' of '+n+'… done')}
+        catch(e){console.error(e);warns.push('listening model failed to load ('+e.message+')');segs.forEach(s=>s.tr=s.tr||[]);break}
+      }
+    }
+    if(narr){
+      let writer='basic';
+      if(autoN){const key=$('ckey').value.trim();writer=key?'claude':lmOK(await lmAvail())?'chrome':'basic'}
+      for(let i=0;i<n;i++){
+        const s=segs[i];
+        if(autoN){
+          status('Writing narration for clip '+(i+1)+' of '+n+'…');
+          try{s.lines=writer==='claude'?await writeClaude(s,$('ckey').value.trim()):writer==='chrome'?await writeChrome(s):writeBasic(s)}
+          catch(e){console.error(e);warns.push((writer==='claude'?'Claude':'Chrome AI')+' failed ('+e.message+'), used basic writer');writer='basic';s.lines=writeBasic(s)}
+        }else s.lines=textLines(s);
+        try{await voiceLines(s,useAI,'Recording narrator for clip '+(i+1)+',')}
+        catch(e){console.error(e);warns.push('AI voice failed to load ('+e.message+'), used browser voice');useAI=false;await voiceLines(s,false,'')}
+      }
+      if(autoN&&!segs.some(s=>s.lines&&s.lines.length>0))warns.push('no narration lines were written');
+    }
+    const note=warns.length?'Note: '+[...new Set(warns)].join('; '):'';
+    for(let i=0;i<n;i++)await renderSeg(segs[i],i,n,note);
     $('bar').style.width='100%';
     if(displayStream){displayStream.getTracks().forEach(t=>t.stop());displayStream=null}
-    status('Done. Your clips are below.');
-  }catch(e){status('Something went wrong: '+e.message)}
+    status('Done. Your clips are below.'+(note?' '+note+'.':''));
+  }catch(e){console.error(e);status('Something went wrong: '+e.message)}
   busy=false;$('go').disabled=false;
 };
+const SAMPLE={recap:'So this guy walks in, and he has no idea what is about to happen.',story:'It started like any other night. Nobody expected what came next.',hype:'Bro, you are not ready for this. Watch this, this is crazy!',horror:'Something is very wrong here. And it is getting closer.',funny:'Bold strategy. Let us see how it plays out.',doc:'Here, we observe a rare moment, as tension begins to build.'};
+$('testV').onclick=async()=>{
+  const txt=$('nsrc').dataset.v==='text'&&$('caps').value.trim()&&!$('caps').value.includes('-->')?$('caps').value.trim().split(/(?<=[.!?])\s/)[0]:SAMPLE[$('nstyle').dataset.v]||SAMPLE.recap;
+  if($('veng').dataset.v==='ai'){
+    try{wireAudio();await ac.resume();$('testS').textContent='Loading voice (first time downloads about 90 MB)…';
+      const tts=await loadTTS();$('testS').textContent='Making the voice…';
+      const s=ac.createBufferSource();s.buffer=toBuf(await tts.generate(txt,{voice:$('kvoice').value,speed:+$('rate').value}));s.connect(ac.destination);s.start();
+      $('testS').textContent='Speaking…';s.onended=()=>$('testS').textContent='Hear the selected voice';if(!busy)status('Ready.')}
+    catch(e){console.error(e);$('testS').textContent='Couldn’t load the AI voice: '+e.message}
+  }else{const k=Object.keys(TONES);curTone=$('tone').dataset.v==='random'?k[Math.floor(Math.random()*k.length)]:$('tone').dataset.v;
+    speechSynthesis.cancel();setTimeout(()=>say(txt),80);$('testS').textContent='Speaking…';setTimeout(()=>$('testS').textContent='Hear the selected voice',3500)}
+};
+try{$('ckey').value=localStorage.getItem('hypshort_ckey')||''}catch(_){}
+$('ckey').addEventListener('input',()=>{try{localStorage.setItem('hypshort_ckey',$('ckey').value.trim())}catch(_){}updWriter()});
+updWriter();
+
 function b64blob(id,type){const bin=atob($(id).textContent.trim()),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type})}
 let trackSel='builtin',builtinURL=null,userURL=null;
 try{builtinURL=URL.createObjectURL(b64blob('trackdata','audio/mp4'));mus.src=builtinURL}catch(e){}
@@ -523,6 +1009,74 @@ $('musFile').onchange=e=>{const f=e.target.files[0];if(!f)return;userURL=URL.cre
 [['plB','builtin'],['plU','upload']].forEach(([id,k])=>$(id).onclick=e=>{
   e.preventDefault();e.stopPropagation();if(trackSel!==k)selTrack(k);
   if(mus.paused){mus.loop=false;mus.volume=.8;mus.play();setPl(true)}else{mus.pause();setPl(false)}});
+/* ---------- Crop editor ---------- */
+let cropK=null,cropTmp=null,cropAsp='free',cdrag=null;
+const cropVid=()=>cropK==='main'?main:game;
+function cropChip(k){const c=crops[k],v=k==='main'?main:game,full=c.x<.001&&c.y<.001&&c.w>.999&&c.h>.999;
+  $(k==='main'?'cropMainS':'cropGameS').textContent=full?'Full frame':'Cropped · '+Math.round(c.w*v.videoWidth)+'×'+Math.round(c.h*v.videoHeight)}
+function areaAspect(){const g=gameOn()?H*(+$('gamePct').value/100):0;return cropK==='main'?W/(H-g):W/Math.max(1,H*(+$('gamePct').value/100))}
+function aspN(){if(cropAsp==='free')return null;const v=cropVid(),a=cropAsp==='fit'?areaAspect():+cropAsp;return a*v.videoHeight/v.videoWidth}
+function drawCropFrame(){const v=cropVid(),cc=$('ccv');if(v&&v.videoWidth)cc.getContext('2d').drawImage(v,0,0,cc.width,cc.height)}
+function placeBox(){const b=$('cbox'),c=cropTmp,v=cropVid();
+  b.style.left=c.x*100+'%';b.style.top=c.y*100+'%';b.style.width=c.w*100+'%';b.style.height=c.h*100+'%';
+  $('cropInfo').textContent=Math.round(c.w*v.videoWidth)+'×'+Math.round(c.h*v.videoHeight)}
+function sizeStage(){const cc=$('ccv'),a=cc.width/cc.height,maxW=$('cwrap').clientWidth||600,maxH=innerHeight*0.5;$('cstage').style.width=Math.min(maxW,maxH*a)+'px'}
+function setAsp(k){
+  cropAsp=k;$('casp').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===k));
+  const A=aspN();if(!A)return;
+  let w=1,h=1/A;if(h>1){h=1;w=A}
+  const cx=cropTmp.x+cropTmp.w/2,cy=cropTmp.y+cropTmp.h/2;
+  cropTmp={w,h,x:Math.min(1-w,Math.max(0,cx-w/2)),y:Math.min(1-h,Math.max(0,cy-h/2))};placeBox();
+}
+function openCrop(k){
+  if(busy)return;const v=k==='main'?main:game;if(!v.videoWidth)return;
+  cropK=k;cropTmp={...crops[k]};v.pause();
+  const cc=$('ccv'),s=Math.min(1,960/v.videoWidth);cc.width=Math.round(v.videoWidth*s);cc.height=Math.round(v.videoHeight*s);
+  $('cropT').textContent=k==='main'?'Crop source video':'Crop game clip';
+  const sc=$('cscrub');sc.value=v.duration?Math.round(v.currentTime/v.duration*1000):0;sc.style.setProperty('--p',pct(sc));
+  $('cropM').hidden=false;document.body.style.overflow='hidden';
+  cropAsp='free';$('casp').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==='free'));
+  sizeStage();drawCropFrame();placeBox();
+}
+function closeCrop(save){
+  if(save&&cropK){crops[cropK]=cropTmp;cropChip(cropK)}
+  $('cropM').hidden=true;document.body.style.overflow='';cdrag=null;
+  if(cropK==='game'&&hasGame&&!busy)game.play().catch(()=>{});
+  cropK=null;drawFrame(null,0);
+}
+$('cropMainB').onclick=()=>openCrop('main');$('cropGameB').onclick=()=>openCrop('game');
+$('cropX').onclick=()=>closeCrop(false);$('cropDone').onclick=()=>closeCrop(true);
+$('cropM').addEventListener('click',e=>{if(e.target===$('cropM'))closeCrop(false)});
+$('cropReset').onclick=()=>{cropTmp={...FULL};setAsp('free');placeBox()};
+$('casp').onclick=e=>{const b=e.target.closest('button');if(b)setAsp(b.dataset.v)};
+$('cscrub').addEventListener('input',()=>{const v=cropVid();if(!v||!v.duration)return;v.currentTime=$('cscrub').value/1000*v.duration;v.addEventListener('seeked',drawCropFrame,{once:true})});
+addEventListener('resize',()=>{if(!$('cropM').hidden)sizeStage()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cropM').hidden)closeCrop(false)});
+(function(){
+  const st=$('cstage'),cl=v=>Math.min(1,Math.max(0,v)),MIN=0.05;
+  const pos=e=>{const r=st.getBoundingClientRect();return[cl((e.clientX-r.left)/r.width),cl((e.clientY-r.top)/r.height)]};
+  st.addEventListener('pointerdown',e=>{
+    if(!cropTmp)return;e.preventDefault();const[px,py]=pos(e),h=e.target.dataset&&e.target.dataset.h,c={...cropTmp};
+    if(h)cdrag={t:'corner',ax:h.includes('w')?c.x+c.w:c.x,ay:h.includes('n')?c.y+c.h:c.y,c};
+    else if(e.target.closest('#cbox'))cdrag={t:'move',px,py,c};
+    else cdrag={t:'corner',ax:px,ay:py,c,fresh:true};
+    try{st.setPointerCapture(e.pointerId)}catch(_){}
+  });
+  st.addEventListener('pointermove',e=>{
+    if(!cdrag)return;const[px,py]=pos(e),c=cdrag.c;
+    if(cdrag.t==='move'){cropTmp={...c,x:cl(Math.min(1-c.w,c.x+px-cdrag.px)),y:cl(Math.min(1-c.h,c.y+py-cdrag.py))};placeBox();return}
+    const{ax,ay}=cdrag,sx=px<ax?-1:1,sy=py<ay?-1:1,maxW=sx<0?ax:1-ax,maxH=sy<0?ay:1-ay,A=aspN();
+    let w=Math.abs(px-ax),h=Math.abs(py-ay);
+    if(A){w=Math.max(w,h*A);w=Math.min(w,maxW,maxH*A);h=w/A}else{w=Math.min(w,maxW);h=Math.min(h,maxH)}
+    if(cdrag.fresh&&w<0.01&&h<0.01)return;
+    if(A){if(w<MIN){w=Math.min(MIN,maxW,maxH*A);h=w/A}}else{w=Math.max(Math.min(MIN,maxW),w);h=Math.max(Math.min(MIN,maxH),h)}
+    cropTmp={w,h,x:sx<0?ax-w:ax,y:sy<0?ay-h:ay};placeBox();
+  });
+  const up=()=>{cdrag=null};st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+})();
+
+/* live preview for the built-in game */
+(function pv(){if(!busy&&$('cropM').hidden&&$('gsrc').dataset.v==='builtin')drawFrame(null,0);requestAnimationFrame(pv)})();
 refresh();idle();icons();
 </script>
 
