@@ -664,7 +664,7 @@ button,select,input,textarea{font-family:var(--sans)}button{ -webkit-tap-highlig
     <p id="makingStatus" aria-live="polite">Preparing your clips and checking the settings.</p>
     <div class="making-progress"><i id="makingProgress"></i></div>
     <div class="making-meta"><span id="makingStage">PREPARING</span><span id="makingPercent">PLEASE KEEP THIS TAB OPEN</span></div>
-    <div class="making-foot"><i data-lucide="info" aria-hidden="true"></i><span>Caption models download in the background. RouteVideos should stay responsive while they load.</span></div>
+    <div class="making-foot"><i data-lucide="info" aria-hidden="true"></i><span>The caption model loads first, then audio is transcribed. Large clips may take a few minutes.</span></div>
   </div>
 </div>
 <video id="main" playsinline="" preload="auto"></video>
@@ -1334,7 +1334,7 @@ async function init(selected){
     if(d&&d.status==='progress'&&d.total>2e6){
       send('progress',{progress:Math.round(d.progress||0),total:d.total,loaded:d.loaded||0,file:d.file||''});
     }else if(d&&['initiate','download','done'].includes(d.status)){
-      send('stage',{text:d.status==='done'?'A model file is ready…':'Downloading the caption model…'});
+      send('stage',{text:d.status==='done'?'A model file finished downloading. Checking the remaining model files…':'Downloading the caption model…'});
     }
   };
   const small=async(fast)=>{
@@ -1370,6 +1370,7 @@ async function init(selected){
       actual='fast';transcriber=await small(true);
     }
   }
+  send('stage',{text:'Caption model loaded. Preparing the audio processor…'});
   send('ready',{selected,actual});
 }
 self.onmessage=async event=>{
@@ -1379,6 +1380,7 @@ self.onmessage=async event=>{
   }else if(m.type==='transcribe'){
     try{
       if(!transcriber)throw new Error('The caption model is not ready.');
+      send('jobStage',{id:m.id,text:'Transcribing audio… this can take a little while for long clips.'});
       const audio=new Float32Array(m.audio);
       const result=await transcriber(audio,m.options||{});
       send('result',{id:m.id,result});
@@ -1410,9 +1412,9 @@ function loadASR(forceFast=false){
     }catch(e){fail(new Error('Could not start the background caption worker: '+(e.message||e)));return}
     // Downloads can be large, but a truly silent worker should never leave the UI stuck forever.
     watchdog=setInterval(()=>{
-      if(Date.now()-lastSignal<180000)return;
+      if(Date.now()-lastSignal<120000)return;
       cleanupWatch();
-      const err=new Error('The listening model stopped responding for 3 minutes.');
+      const err=new Error('The listening model did not finish loading within 2 minutes. The smaller Fast model will be tried instead.');
       stopASRWorker(err.message);asrP=null;asrK='';
       if(!ready&&selected!=='fast'){
         status('Better/Best did not finish loading. Retrying with the smaller Fast model…');
@@ -1423,6 +1425,7 @@ function loadASR(forceFast=false){
       lastSignal=Date.now();
       const m=e.data||{};
       if(m.type==='stage')status(m.text||'Loading caption model…');
+      else if(m.type==='jobStage')status(m.text||'Transcribing audio…');
       else if(m.type==='progress')status('Downloading listening model… '+Math.round(m.progress||0)+'%  ('+Math.round((m.total||0)/1e6)+' MB file; kept in browser cache)');
       else if(m.type==='ready'){
         ready=true;settled=true;cleanupWatch();
@@ -1430,9 +1433,16 @@ function loadASR(forceFast=false){
         resolve(async(audio,options)=>{
           if(!asrWorker)throw new Error('Background caption worker stopped.');
           const id=++asrJobSeq,view=(audio instanceof Float32Array&&audio.byteOffset===0&&audio.byteLength===audio.buffer.byteLength)?audio:Float32Array.from(audio);
-          const result=new Promise((res,rej)=>asrJobs.set(id,{resolve:res,reject:rej}));
+          const result=new Promise((res,rej)=>{
+            const timer=setTimeout(()=>{
+              asrJobs.delete(id);
+              const err=new Error('Caption transcription took too long and was stopped to prevent the page getting stuck. Try a shorter clip or Fast accuracy.');
+              stopASRWorker(err.message);asrP=null;asrK='';rej(err);
+            },240000);
+            asrJobs.set(id,{resolve:value=>{clearTimeout(timer);res(value)},reject:error=>{clearTimeout(timer);rej(error)}});
+          });
           try{asrWorker.postMessage({type:'transcribe',id,audio:view.buffer,options},[view.buffer])}
-          catch(err){asrJobs.delete(id);throw err}
+          catch(err){const job=asrJobs.get(id);asrJobs.delete(id);job?.reject(err);throw err}
           return result;
         });
       }else if(m.type==='result'||m.type==='jobError'){
@@ -1476,10 +1486,14 @@ async function slice16k(buf,a,b){
 }
 function loudness(d){const o=[];for(let i=0;i<d.length;i+=8000){let q=0,n=0;for(let j=i;j<Math.min(d.length,i+8000);j+=4){q+=d[j]*d[j];n++}o.push(Math.sqrt(q/Math.max(1,n)))}return o}
 async function hear(seg){
+  status('Preparing audio for captioning…');
   const d=await slice16k(await getDecoded(),seg.start,seg.end),len=seg.end-seg.start;
+  status('Loading the listening model…');
   seg.loud=loudness(d);
   const asr=await loadASR(),pk=d.reduce((m,v)=>Math.max(m,Math.abs(v)),1e-3),gn=Math.min(8,.95/pk),dn=gn>1.05?d.map(v=>v*gn):d;
+  status('Transcribing audio now… longer clips can take a few minutes.');
   const r=await asr(dn,{return_timestamps:true,chunk_length_s:30,stride_length_s:5,language:WLANG[$('lang').value]||'english',task:'transcribe'});
+  status('Captions ready. Preparing the next step…');
   seg.tr=(r.chunks&&r.chunks.length?r.chunks:[{text:r.text||'',timestamp:[0,len]}]).map(c=>{
     const a=(c.timestamp&&c.timestamp[0])||0,z=c.timestamp&&c.timestamp[1]!=null?c.timestamp[1]:Math.min(len,a+4);
     return{a,z:Math.max(a+0.3,z),text:fixW((c.text||'').trim())}}).filter(c=>c.text);
