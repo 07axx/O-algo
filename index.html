@@ -6,7 +6,7 @@
 <title>RouteVideos</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=JetBrains+Mono:wght@700&family=Anton&family=Bangers&family=Bebas+Neue&family=Luckiest+Guy&family=Permanent+Marker&family=Archivo+Black&family=Lilita+One&family=Montserrat:wght@900&family=Oswald:wght@700&family=Poppins:wght@800&family=Rubik:wght@900&family=Fredoka:wght@700&family=Bowlby+One+SC&family=Teko:wght@600;700&family=Russo+One&family=Righteous&family=Black+Ops+One&family=Alumni+Sans+Pinstripe:wght@700&display=swap">
 <style>
-:root{--bg:#1c1d21;--panel:#26272c;--panel2:#303137;--line:#3a3c44;--text:#c5c8cf;--muted:#8c909a;--track:#3d3f47;--accent:#c6f432;--accent2:#4fd6d0;--grad:linear-gradient(135deg,#c6f432 0%,#7be8a0 55%,#4fd6d0 100%);color-scheme:dark;--onacc:#12140a;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#1c1d21;--panel:#26272c;--panel2:#303137;--line:#3a3c44;--text:#c5c8cf;--muted:#8c909a;--track:#3d3f47;--accent:#aeb7c2;--accent2:#8995a4;--grad:linear-gradient(135deg,#c0c7d0 0%,#9aa5b2 55%,#7f8b99 100%);color-scheme:dark;--onacc:#171a1f;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:500 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 .lucide{width:18px;height:18px;stroke-width:1.9;flex:none}
@@ -137,7 +137,7 @@ canvas{width:100%;aspect-ratio:9/16;display:block;border-radius:32px;background:
 #nstyle button{padding:12px 6px}
 html{background:#1b1c20}
 body{min-height:100vh;background:radial-gradient(900px 520px at 88% -8%,rgba(198,244,50,.13),transparent 62%),radial-gradient(800px 560px at -6% 4%,rgba(79,214,208,.10),transparent 60%),linear-gradient(180deg,#26272c 0%,#1c1d21 50%,#17181b 100%) fixed}
-h1{background:linear-gradient(100deg,#e4e6ea 0%,#c6f432 55%,#4fd6d0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{background:linear-gradient(100deg,#e4e6ea 0%,#aeb7c2 55%,#8995a4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hd h2,.lbl output,.stats b,.drop b,.row b,.trk b{color:#dcdfe5}
 .card,.panel{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0) 45%),var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 20px 40px -30px #000}
 .seg button.on{background:linear-gradient(135deg,#d6d9df,#a8acb6);color:#17181b}
@@ -151,7 +151,7 @@ input[type=range]::-moz-range-progress{background:linear-gradient(90deg,var(--ac
 .wrap{max-width:1240px;grid-template-columns:1fr 400px;gap:30px}.side{top:84px}
 .card{border-radius:22px;padding:22px;margin-bottom:16px}
 .hd{cursor:pointer;user-select:none;margin-bottom:18px}.hd h2{font-size:17px}
-.hd .bx{width:40px;height:40px;border-radius:13px;background:var(--grad);color:#14160c;box-shadow:0 8px 20px -10px var(--accent)}
+.hd .bx{width:40px;height:40px;border-radius:13px;background:var(--grad);color:#171a1f;box-shadow:0 8px 20px -10px var(--accent)}
 .hd .bx i,.row .bx i,.trk .bx i{font-size:20px}.row .bx,.trk .bx{background:var(--panel2)}.ico i{font-size:26px}.ico.th i{display:none}
 .chev{margin-left:auto;color:var(--muted);transition:.2s}.hd em+.chev{margin-left:8px}.card.cl .chev{transform:rotate(-90deg)}
 .card.cl>:not(.hd){display:none}.card.cl .hd{margin-bottom:0}
@@ -161,8 +161,8 @@ input[type=range]::-moz-range-progress{background:linear-gradient(90deg,var(--ac
 .rm i,.xbtn i,.rmr i{font-size:15px}.res a i{font-size:15px}.trk .pl i{font-size:16px}
 .drop{border-radius:18px;padding:18px}
 .fonts{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}.fonts button{flex-direction:row;justify-content:center;white-space:nowrap}
-.lineup{display:grid;gap:8px}.lineup label{display:flex;align-items:center;gap:12px}.lineup b{width:32px;height:32px;border-radius:10px;background:var(--grad);color:#14160c;display:grid;place-items:center;font:800 14px var(--mono);flex:none}.lineup select{flex:1}
-.player{display:flex;align-items:center;gap:12px}.pbtn{width:46px;height:46px;border-radius:50%;border:0;background:var(--grad);color:#14160c;display:grid;place-items:center;cursor:pointer;flex:none}.pbtn i{font-size:20px}.player input{flex:1}
+.lineup{display:grid;gap:8px}.lineup label{display:flex;align-items:center;gap:12px}.lineup b{width:32px;height:32px;border-radius:10px;background:var(--grad);color:#171a1f;display:grid;place-items:center;font:800 14px var(--mono);flex:none}.lineup select{flex:1}
+.player{display:flex;align-items:center;gap:12px}.pbtn{width:46px;height:46px;border-radius:50%;border:0;background:var(--grad);color:#171a1f;display:grid;place-items:center;cursor:pointer;flex:none}.pbtn i{font-size:20px}.player input{flex:1}
 #afix{min-height:80px}
 
 /* Caption styling refresh */
@@ -378,6 +378,7 @@ button,select,input,textarea{font-family:var(--sans)}button{ -webkit-tap-highlig
 @media(prefers-reduced-motion:reduce){.making-card,.making-live i{animation:none}.making-progress i{transition:none}}
 
 
+.preset-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.preset-tools select{width:auto;min-width:130px;padding:8px 10px;font-size:12px}.preset-tools button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:9px 11px;font:700 12px var(--sans);cursor:pointer}.preset-tools button:hover{border-color:#8993a0;color:#edf0f4}@media(max-width:700px){.top{align-items:flex-start;flex-wrap:wrap}.top-tools{width:100%;justify-content:flex-start;flex-wrap:wrap}.preset-tools{width:100%}.preset-tools select{flex:1;min-width:110px}}
 </style>
 </head>
 <body>
@@ -391,6 +392,11 @@ button,select,input,textarea{font-family:var(--sans)}button{ -webkit-tap-highlig
       <i data-lucide="volume-2" aria-hidden="true"></i><span>Sounds on</span>
     </button>
     <div class="priv"><i data-lucide="lock" aria-hidden="true"></i>Videos are edited on your device.</div>
+    <div class="preset-tools" aria-label="Preset controls">
+      <select id="presetSelect" aria-label="Saved video configs"><option value="">Saved configs</option></select>
+      <button type="button" id="savePresetBtn">Save config</button>
+      <button type="button" id="deletePresetBtn" title="Delete selected config">Delete</button>
+    </div>
   </div>
 </header>
 
@@ -556,7 +562,7 @@ button,select,input,textarea{font-family:var(--sans)}button{ -webkit-tap-highlig
     <div class="dots grp" id="ccolor" data-v="#ffffff">
       <button type="button" class="on" data-v="#ffffff" style="background:#fff"></button>
       <button type="button" data-v="#ffe14d" style="background:#ffe14d"></button>
-      <button type="button" data-v="#c6f432" style="background:#c6f432"></button>
+      <button type="button" data-v="#aeb7c2" style="background:#aeb7c2"></button>
       <button type="button" data-v="#ff7a7a" style="background:#ff7a7a"></button>
       <button type="button" data-v="#6ad4ff" style="background:#6ad4ff"></button>
     </div>
@@ -1310,6 +1316,8 @@ let asrP=null,ttsP=null,decoded=null,narrTalking=false;
 const prog=label=>d=>{if(d&&d.status==='progress'&&d.total>2e6)status(label+'… '+Math.round(d.progress||0)+'%  ('+Math.round(d.total/1e6)+' MB file, cached for next time)')};
 let asrK='',asrWorker=null,asrWorkerUrl='',asrJobSeq=0;
 const asrJobs=new Map();
+// Ask the browser to keep downloaded model assets in persistent origin storage.
+(async()=>{try{if(navigator.storage?.persist)await navigator.storage.persist()}catch(_){}})();
 function asrWorkerSource(){
   return `
 const TFURL=${JSON.stringify('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1')};
@@ -1384,27 +1392,40 @@ function stopASRWorker(reason='The caption model was reset.'){
   if(asrWorkerUrl){try{URL.revokeObjectURL(asrWorkerUrl)}catch(_){}asrWorkerUrl=''}
   for(const [id,job] of asrJobs){job.reject(new Error(reason));asrJobs.delete(id)}
 }
-function loadASR(){
-  const selected=$('asrq').dataset.v;
+function loadASR(forceFast=false){
+  const selected=forceFast?'fast':$('asrq').dataset.v;
   if(asrP&&asrK===selected)return asrP;
   if(asrWorker)stopASRWorker('Caption model changed.');
   asrP=null;asrK=selected;
   asrP=new Promise((resolve,reject)=>{
     if(!window.Worker||!window.Blob||!URL.createObjectURL){reject(new Error('Background caption loading is not supported in this browser. Update Chrome or Edge.'));return}
-    let worker;
+    let worker,lastSignal=Date.now(),watchdog=null,ready=false,settled=false;
+    const cleanupWatch=()=>{if(watchdog){clearInterval(watchdog);watchdog=null}};
+    const fail=err=>{if(settled)return;settled=true;cleanupWatch();stopASRWorker(err.message);asrP=null;asrK='';reject(err)};
     try{
       const blob=new Blob([asrWorkerSource()],{type:'text/javascript'});
       asrWorkerUrl=URL.createObjectURL(blob);
       worker=new Worker(asrWorkerUrl,{type:'module',name:'RouteVideos-caption-worker'});
       asrWorker=worker;
-    }catch(e){reject(new Error('Could not start the background caption worker: '+(e.message||e)));return}
-    let ready=false;
+    }catch(e){fail(new Error('Could not start the background caption worker: '+(e.message||e)));return}
+    // Downloads can be large, but a truly silent worker should never leave the UI stuck forever.
+    watchdog=setInterval(()=>{
+      if(Date.now()-lastSignal<180000)return;
+      cleanupWatch();
+      const err=new Error('The listening model stopped responding for 3 minutes.');
+      stopASRWorker(err.message);asrP=null;asrK='';
+      if(!ready&&selected!=='fast'){
+        status('Better/Best did not finish loading. Retrying with the smaller Fast model…');
+        loadASR(true).then(resolve,reject);
+      }else reject(err);
+    },5000);
     worker.onmessage=e=>{
+      lastSignal=Date.now();
       const m=e.data||{};
       if(m.type==='stage')status(m.text||'Loading caption model…');
-      else if(m.type==='progress')status('Downloading listening model… '+Math.round(m.progress||0)+'%  ('+Math.round((m.total||0)/1e6)+' MB file, cached for next time)');
+      else if(m.type==='progress')status('Downloading listening model… '+Math.round(m.progress||0)+'%  ('+Math.round((m.total||0)/1e6)+' MB file; kept in browser cache)');
       else if(m.type==='ready'){
-        ready=true;
+        ready=true;settled=true;cleanupWatch();
         if(m.actual&&m.actual!==selected)status('Caption model ready. Using '+(m.actual==='fast'?'Fast':m.actual==='better'?'Better':'Best')+' on this device.');
         resolve(async(audio,options)=>{
           if(!asrWorker)throw new Error('Background caption worker stopped.');
@@ -1418,13 +1439,18 @@ function loadASR(){
         const job=asrJobs.get(m.id);if(!job)return;asrJobs.delete(m.id);
         if(m.type==='result')job.resolve(m.result);else job.reject(new Error(m.message||'Caption transcription failed.'));
       }else if(m.type==='fatal'){
-        if(!ready){stopASRWorker('Caption model failed to load.');asrP=null;asrK='';reject(new Error(m.message||'Caption model failed to load.'))}
+        const err=new Error(m.message||'Caption model failed to load.');
+        if(!ready&&!settled&&selected!=='fast'){
+          settled=true;cleanupWatch();stopASRWorker(err.message);asrP=null;asrK='';
+          status('That model failed to load. Retrying with Fast…');loadASR(true).then(resolve,reject);
+        }else if(!ready)fail(err);
       }
     };
     worker.onerror=e=>{
       const err=new Error('The background caption model stopped unexpectedly. '+(e.message||'Try Fast accuracy or reload the page.'));
-      if(!ready){stopASRWorker(err.message);asrP=null;asrK='';reject(err)}
-      else{stopASRWorker(err.message);asrP=null;asrK=''}
+      if(!ready&&selected!=='fast'&&!settled){settled=true;cleanupWatch();stopASRWorker(err.message);asrP=null;asrK='';status('Caption engine error. Retrying with Fast…');loadASR(true).then(resolve,reject)}
+      else if(!ready)fail(err);
+      else{cleanupWatch();stopASRWorker(err.message);asrP=null;asrK=''}
     };
     worker.postMessage({type:'init',selected});
   }).catch(e=>{asrP=null;asrK='';throw e});
@@ -2003,6 +2029,32 @@ setOutputResolution(false);refresh();idle();icons();
   }
   paint();
 })();
+
+/* ---------- Persistent preferences and named video configs ---------- */
+(()=>{
+  const STATE_KEY='routevideos_state_v2',PRESET_KEY='routevideos_presets_v1';
+  const $id=id=>document.getElementById(id);
+  const controls=()=>[...document.querySelectorAll('input[id],select[id],textarea[id],[data-v][id]')].filter(el=>!['file','password'].includes((el.type||'').toLowerCase())&&el.id!=='ckey');
+  function snapshot(){const data={};for(const el of controls()){if(el.matches('[data-v]'))data[el.id]={kind:'dataset',value:el.dataset.v};else if(el.type==='checkbox')data[el.id]={kind:'checked',value:el.checked};else if(el.type==='radio')data[el.id]={kind:'checked',value:el.checked};else data[el.id]={kind:'value',value:el.value}}return data}
+  function apply(data){if(!data||typeof data!=='object')return;for(const [id,item] of Object.entries(data)){const el=$id(id);if(!el||!item)continue;try{if(item.kind==='dataset'&&el.dataset.v!==undefined){el.dataset.v=item.value;el.querySelectorAll('button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===item.value));}else if(item.kind==='checked'&&'checked'in el)el.checked=!!item.value;else if(item.kind==='value'&&'value'in el)el.value=item.value;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}catch(_){}}
+    document.querySelectorAll('.grp').forEach(g=>{if(g.dataset.v)g.querySelectorAll('button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===g.dataset.v))});
+    try{if(typeof refresh==='function')refresh();if(typeof updateLayerModeNote==='function')updateLayerModeNote();if(typeof updWriter==='function')updWriter()}catch(_){}
+  }
+  let saveTimer=0;function saveState(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{localStorage.setItem(STATE_KEY,JSON.stringify(snapshot()))}catch(e){console.warn('Could not save RouteVideos settings',e)}},180)}
+  try{const saved=JSON.parse(localStorage.getItem(STATE_KEY)||'null');if(saved)apply(saved)}catch(_){}
+  document.addEventListener('input',e=>{if(e.target.matches('input,select,textarea,[data-v]'))saveState()},true);
+  document.addEventListener('change',e=>{if(e.target.matches('input,select,textarea,[data-v]'))saveState()},true);
+  const select=$id('presetSelect'),save=$id('savePresetBtn'),del=$id('deletePresetBtn');
+  if(!select||!save||!del)return;
+  function readPresets(){try{const p=JSON.parse(localStorage.getItem(PRESET_KEY)||'[]');return Array.isArray(p)?p:[]}catch(_){return[]}}
+  function writePresets(p){try{localStorage.setItem(PRESET_KEY,JSON.stringify(p))}catch(_){alert('Could not save configs. Browser storage may be full.')}}
+  function refreshPresets(selected=''){const p=readPresets();select.innerHTML='<option value="">Saved configs</option>';p.forEach((x,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=x.name;select.appendChild(o)});select.value=selected}
+  refreshPresets();
+  save.addEventListener('click',()=>{const name=prompt('Name this video config:');if(!name||!name.trim())return;const p=readPresets();p.push({name:name.trim().slice(0,48),savedAt:Date.now(),data:snapshot()});writePresets(p);refreshPresets(String(p.length-1));saveState()});
+  select.addEventListener('change',()=>{if(select.value==='')return;const p=readPresets(),item=p[Number(select.value)];if(item?.data){apply(item.data);saveState()}});
+  del.addEventListener('click',()=>{if(select.value==='')return;const p=readPresets(),i=Number(select.value);if(!p[i])return;if(!confirm('Delete the config “'+p[i].name+'”?'))return;p.splice(i,1);writePresets(p);refreshPresets()});
+})();
+
 </script>
 
 </body></html>
